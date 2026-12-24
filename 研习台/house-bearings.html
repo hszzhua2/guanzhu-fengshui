@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>住宅方位与图纸朝向</title><link rel="stylesheet" href="common.css"></head><body class="mini8"><article><h1>住宅方位与图纸朝向</h1><div id="house-bearings-cn">
+  <div class="viz-row">
+    <button type="button" class="btn" id="hb-n" aria-pressed="true">北在上</button>
+    <button type="button" class="btn" id="hb-s" aria-pressed="false">南在上</button>
+  </div>
+  <div class="hb-content">
+    <div class="hb-wheel"><svg role="img" aria-label="二十四山、后天八卦与洛书九宫对照"></svg></div>
+    <div class="hb-info">
+      <div class="hb-reading" aria-live="polite"></div>
+      <label class="form-label" for="hb-slider">宅向角度　<output class="tabular-nums" id="hb-angle">180°</output></label>
+      <input id="hb-slider" class="form-range" type="range" min="0" max="359" step="1" value="180">
+      <div class="text-small text-muted">真北 0° · 顺时针 · 正针等分示意</div>
+    </div>
+  </div>
+</div>
+<style>
+  #house-bearings-cn .hb-content{display:grid;grid-template-columns:minmax(0,1fr) 212px;gap:12px;align-items:center;container-type:normal}
+  #house-bearings-cn{container-type:inline-size}
+  #house-bearings-cn .hb-wheel{width:100%;max-width:486px;margin:auto}
+  #house-bearings-cn svg{display:block;width:100%;overflow:visible}
+  #house-bearings-cn .hb-info{display:grid;gap:8px}
+  #house-bearings-cn .hb-reading{display:grid;gap:10px;margin-bottom:9px}
+  #house-bearings-cn .hb-reading>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  #house-bearings-cn .hb-reading b{font-weight:500}
+  #house-bearings-cn .hb-reading h3{font-size:1.24em;margin:0 0 6px}
+  @container (max-width:565px){
+   #house-bearings-cn .hb-content{grid-template-columns:minmax(0,1fr);gap:4px}
+   #house-bearings-cn .hb-reading{gap:5px}
+  }
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('house-bearings-cn')
+ const get=s=>root.querySelector(s), wheel=get('svg'), band=get('.hb-wheel')
+ const mountains='子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬'
+ const gua='坎艮震巽离坤兑乾',phases='水土木木火土金金',luo=[1,8,3,4,9,2,7,6,5]
+ const dir=['北','东北','东','东南','南','西南','西','西北']
+ const yao=['010','001','100','011','101','000','110','111']
+ const f='var(--foreground)',bg='var(--background)',t1='var(--viz-series-1)',t2='var(--viz-series-2)'
+ const mix=(col,pct)=>'color-mix(in srgb,'+col+' '+pct+'%,'+bg+')'
+ const edge=mix(f,31),rule=mix(f,18)
+ const slider=get('#hb-slider')
+ let angle=180,rot=0
+ function draw(){
+   const W=Math.max(240,Math.floor(band.getBoundingClientRect().width)),c=W/2,R=c-7
+   const r=R*.81,inner=R*.535,cell=R*.235,fs=Math.min(17,Math.max(12,W/24))
+   const index=Math.floor((angle+7.5)/15)%24,op=(index+12)%24,k=Math.floor((index+1)/3)%8,back=(k+4)%8
+   const pt=(a,d)=>[c+d*Math.sin((a+rot)*Math.PI/180),c-d*Math.cos((a+rot)*Math.PI/180)]
+   const line=(a,b,col,w=1)=>'<path d="M'+a+' L'+b+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>'
+   const txt=(p,t,size=fs,weight=400)=>'<text x="'+p[0]+'" y="'+p[1]+'" font-size="'+size+'" fill="'+f+'" font-weight="'+weight+'" text-anchor="middle" dy=".35em">'+t+'</text>'
+   const slice=(a,b,d,D,col)=>'<path d="M'+pt(a,d)+' L'+pt(a,D)+' A'+D+' '+D+' 0 0 1 '+pt(b,D)+' L'+pt(b,d)+' A'+d+' '+d+' 0 0 0 '+pt(a,d)+' Z" fill="'+col+'"/>'
+   let m=''
+   for(const i of [index,op]){
+     const j=i===index?k:back,cl=i===index?t1:t2
+     m+=slice(i*15-7.5,i*15+7.5,r,R,mix(cl,29))
+     m+=slice(j*45-22.5,j*45+22.5,inner,r,mix(cl,12))
+   }
+   for(const d of [R,r,inner])m+='<circle cx="'+c+'" cy="'+c+'" r="'+d+'" fill="none" stroke="'+edge+'"/>'
+   for(let i=0;i<24;i++){
+     const a=i*15
+     m+=line(pt(a+7.5,i%3===1?inner:r),pt(a+7.5,R),i%3===1?edge:rule)
+     m+=txt(pt(a,(r+R)/2),mountains[i],fs,i===index||i===op?700:400)
+   }
+   for(let i=0;i<8;i++){
+     const pos=pt(i*45,(inner+r)*.5),xp=pos[0],yp=pos[1],w=fs*.62
+     m+=txt([xp,yp+fs*.59],gua[i],fs,i===k||i===back?700:500)
+     for(let u=0;u<3;u++){
+       const y=yp-fs*(.34+u*.23)
+       if(yao[i][u]==='1')m+=line([xp-w,y],[xp+w,y],f,fs*.15)
+       else m+=line([xp-w,y],[xp-w*.21,y],f,fs*.15)+line([xp+w*.21,y],[xp+w,y],f,fs*.15)
+     }
+   }
+   for(let i=0;i<=8;i++){
+     const p=i===8?[c,c]:pt(i*45,cell*(i%2?Math.SQRT2:1))
+     m+='<rect x="'+(p[0]-cell/2)+'" y="'+(p[1]-cell/2)+'" width="'+cell+'" height="'+cell+'" fill="'+(i===k?mix(t1,18):i===back?mix(t2,16):bg)+'" stroke="'+rule+'"/>'
+     m+=txt([p[0],p[1]-fs*.52],i===8?'中':dir[i],Math.max(11,fs*.86))
+     m+=txt([p[0],p[1]+fs*.52],luo[i],fs*.95,600)
+   }
+   const xy=pt(angle+180,R+1)
+   m+='<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4.6" fill="'+t2+'"/>'
+   m+='<path d="M'+pt(angle,R+6)+' L'+pt(angle-2.2,R-4)+' L'+pt(angle+2.2,R-4)+' Z" fill="'+t1+'"/>'
+   wheel.setAttribute('viewBox','0 0 '+W+' '+W);wheel.innerHTML=m
+   slider.value=angle;get('#hb-angle').textContent=angle+'°'
+   get('#hb-n').setAttribute('aria-pressed',String(!rot));get('#hb-s').setAttribute('aria-pressed',String(!!rot))
+   const row=(a,b)=>'<div><span>'+a+'</span><b class="tabular-nums">'+b+'</b></div>'
+   get('.hb-reading').innerHTML='<h3>'+mountains[op]+'山'+mountains[index]+'向</h3>'+row('<span style="color:'+t1+'">▲</span> 向',angle+'°　'+mountains[index]+'向')+row('<span style="color:'+t2+'">●</span> 坐',(angle+180)%360+'°　'+mountains[op]+'山')+row('向方所属卦',dir[k]+' · '+gua[k]+'卦')+row('卦的五行',phases[k])+row('洛书宫数',luo[k]+' 宫')+row('同宫三山',[-1,0,1].map(v=>mountains[(k*3+24+v)%24]).join('　'))
+ }
+ function apply(s){
+   const m=s?.modelContent
+   angle=Number.isInteger(m?.facing)&&m.facing>=0&&m.facing<360?m.facing:180
+   rot=s?.privateContent?.southUp?180:0
+   draw()
+ }
+ function remember(){window.openai?.setWidgetState?.({modelContent:{facing:angle},privateContent:{southUp:rot===180}})?.catch(()=>{})}
+ get('#hb-n').onclick=()=>{rot=0;draw();remember()}
+ get('#hb-s').onclick=()=>{rot=180;draw();remember()}
+ slider.oninput=()=>{angle=slider.valueAsNumber;draw()}
+ slider.onchange=remember
+ window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&'widgetState' in e.detail.globals)apply(e.detail.globals.widgetState)})
+ apply(window.openai?.widgetState)
+ new ResizeObserver(draw).observe(band)
+})()
+</script>
+</article><script src="common.js"></script></body></html>

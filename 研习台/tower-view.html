@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>临河与内街的视野比较</title><link rel="stylesheet" href="common.css"></head><body class="mini8"><article><h1>临河与内街的视野比较</h1><div id="site-south-cut">
+  <style>
+    #site-south-cut {display:grid;gap:10px;--wall:color-mix(in srgb,var(--foreground) 54%,var(--background));--slab:color-mix(in srgb,var(--foreground) 22%,var(--background))}
+    #site-south-cut svg {display:block;width:100%;font-family:inherit}
+    #site-south-cut .reading {display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+    #site-south-cut svg text {fill:var(--foreground);font-size:13px}
+    #site-south-cut .ray {stroke:var(--viz-series-2)}
+  </style>
+  <h3>高层住宅 · 正南剖面</h3>
+  <div class="viz-controls" role="group" aria-label="选择地块">
+    <button class="btn" type="button" aria-pressed="true" data-site="river">甲 · 滨河</button>
+    <button class="btn" type="button" aria-pressed="false" data-site="inner">乙 · 内街</button>
+  </div>
+  <svg role="img" aria-label="住宅南窗与邻楼遮挡关系"></svg>
+  <div class="reading tabular-nums" aria-live="polite"><strong></strong><span></span></div>
+  <label class="form-label" for="south-window-floor">观察楼层　<output for="south-window-floor" class="tabular-nums"></output>
+    <input class="form-range" id="south-window-floor" type="range" min="1" max="14" value="4" step="1">
+  </label>
+  <script>
+  (()=>{
+    const root=document.getElementById("site-south-cut"), plot=root.querySelector("svg"), slider=root.querySelector("input"), keys=Array.from(root.querySelectorAll("button"));
+    let site="river";
+    function draw(){
+      const fl=slider.valueAsNumber, win=fl*3-1.5,H=site==="river"?18:30,D=site==="river"?30:24;
+      const w=plot.clientWidth;
+      if(w<1)return;
+      const k=Math.min(5.8,w/70),base=54*k+31, ht=base+41;
+      const a=(w-D*k)/2, b=a+D*k, rw=Math.min(a-9,24*k), left=a-rw,right=b+rw, ty=base-H*k, y=base-win*k;
+      const tan=Math.tan(20*Math.PI/180), extra=win+tan*D-H, clear=extra>0,cross=y-tan*D*k;
+      const status=clear?"直射光越过邻楼":"直射光被邻楼遮挡";
+      const val="第 "+fl+" 层 · 窗前标高 "+win.toFixed(1)+" m";
+      root.querySelector("output").textContent=val;
+      slider.setAttribute("aria-valuetext",val);
+      root.querySelector("strong").textContent=status;
+      root.querySelector(".reading span").textContent="光线在近墙处"+(clear?"高于":"低于")+"屋顶 "+Math.abs(extra).toFixed(2)+" m";
+      keys.forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.site===site)));
+      plot.setAttribute("viewBox",[0,0,w,ht].join(" "));
+      plot.style.height=ht+"px";
+      plot.setAttribute("aria-label",val+"，正南太阳高度20度，南面 "+D+" 米为 "+H+" 米高邻楼，"+status);
+      plot.replaceChildren();
+      const obj=(name,attrs,txt)=>{
+        const n=document.createElementNS("http://www.w3.org/2000/svg",name);
+        for(const [p,v] of Object.entries(attrs))n.setAttribute(p,v);
+        if(txt)n.textContent=txt;
+        plot.append(n);
+      };
+      const ln=(x1,y1,x2,y2,color="var(--wall)",width=1,dash="")=>obj("line",{x1,y1,x2,y2,stroke:color,"stroke-width":width,"stroke-dasharray":dash});
+      const label=(x,y,s)=>obj("text",{x,y,"text-anchor":"middle","dominant-baseline":"middle"},s);
+      const block=(x,top,width,height,fill)=>obj("rect",{x,y:top,width,height,fill,stroke:"var(--wall)"});
+      const tint="color-mix(in srgb,var(--viz-series-1) 11%,var(--background))",neutral="color-mix(in srgb,var(--foreground) 6%,var(--background))";
+      block(left,31,rw,54*k,tint);
+      for(let i=0;i<18;i++){
+        const yy=base-i*3*k;
+        if(i===fl-1){
+          obj("rect",{x:left+1,y:yy-3*k,width:rw-2,height:k*3,fill:"color-mix(in srgb,var(--viz-series-1) 26%,var(--background))"});
+        }
+        if(i>0)ln(left,yy,a-7,yy,"var(--slab)");
+        if(i!==fl-1)ln(a,yy-2.3*k,a,yy-.7*k,"var(--background)",2);
+      }
+      label(a-rw/2,15,"北 · 住宅");
+      label(a-rw/2,y,win.toFixed(1)+" m");
+      block(b,ty,rw,H*k,neutral);
+      for(let i=1;i<H/3;i++){
+        if(Math.abs(ty+3*k*i-(ty+H*k/2))>21)ln(b+5,ty+3*k*i,right-5,ty+3*k*i,"var(--slab)");
+      }
+      label(b+rw/2,ty+H*k/2-10,"南侧邻楼");
+      label(b+rw/2,ty+H*k/2+10,H+" m");
+      label((a+b)/2,15,"太阳高度 20°");
+      const ray="var(--viz-series-2)",edge="var(--viz-series-1)";
+      if(clear){
+        const ext=Math.min(rw*.61,(cross-15)/tan);
+        ln(a,y,b+ext,cross-ext*tan,ray,2.3);
+        obj("circle",{cx:b+ext,cy:cross-ext*tan,r:6,fill:ray});
+        ln(b,ty,b,cross,"var(--wall)",1,"3 3");
+        obj("circle",{cx:b,cy:cross,r:3.5,fill:"var(--background)",stroke:ray,"stroke-width":2});
+      }else{
+        ln(a,y,b,cross,ray,2.3,"6 4");
+        ln(b-4,cross-4,b+4,cross+4,ray,2.5);
+        ln(b-4,cross+4,b+4,cross-4,ray,2.5);
+      }
+      obj("circle",{cx:a,cy:y,r:4.5,fill:edge,stroke:"var(--background)","stroke-width":1});
+      ln(left-5,base,right+5,base,"var(--wall)",1.5);
+      const c=(a+b)/2;
+      ln(a,base+20,c-29,base+20);ln(c+29,base+20,b,base+20);
+      for(const x of [a,b])ln(x,base+15,x,base+25);
+      label(c,base+21,D+" m");
+    }
+    function restore(state){
+      const s=state?.modelContent;
+      site=s?.site==="inner"?"inner":"river";
+      slider.value=Number.isInteger(s?.floor)&&s.floor>=1&&s.floor<=14?s.floor:4;
+      draw();
+    }
+    const save=()=>window.openai?.setWidgetState?.({modelContent:{site,floor:slider.valueAsNumber},privateContent:null})?.catch(()=>{});
+    keys.forEach(el=>el.addEventListener("click",()=>{site=el.dataset.site;draw();save()}));
+    slider.addEventListener("input",draw);
+    slider.addEventListener("change",save);
+    window.addEventListener("openai:set_globals",event=>{const g=event.detail?.globals;if(g&&"widgetState" in g)restore(g.widgetState)});
+    restore(window.openai?.widgetState);
+    let prev=0;
+    new ResizeObserver(()=>{if(prev!==plot.clientWidth){prev=plot.clientWidth;draw()}}).observe(root);
+  })();
+  </script>
+</div>
+</article><script src="common.js"></script></body></html>
