@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>建筑风水 · 图纸分析工作台 8.0</title><style>__CSS__</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 40 40" width="39" height="39"><circle cx="20" cy="20" r="20" fill="#14574d"/><circle cx="20" cy="20" r="15.8" stroke="#f4e8cb" stroke-dasharray="1 2.12" stroke-width="1.8" fill="none"/><path d="M7 23Q16 19 20 12Q24 19 33 23M12 22h16M15 22v6h10v-6" stroke="#fff3dc" stroke-width="1.55" fill="none"/><path d="M20 5l-2 6h4Z" fill="#e9ab74"/></svg><strong>建筑风水</strong><span>识图 8.0</span></div>
+<div class="proj"><button id="project" data-act="projects"></button></div>
+<div class="headbtn"><button id="rebuild8" data-act="review8">重建检查</button><button id="design7" data-act="design7">三维方案</button><button id="studio6" data-act="studio6">标注台</button><button data-act="atlas" class="atlas">户型库</button><button data-act="feedback5" id="learnButton" title="纠错与持续训练">纠错中心<b hidden id="learnCount"></b></button><button data-act="lab" title="九户真实图纸测试"><span>9 户实测</span></button><button data-act="guide" title="使用说明" data-icon="help"><span>操作指南</span></button><button data-act="export" data-icon="download" class="edge"><span>导出</span></button><button data-act="new" data-icon="up" class="primary">导入图纸</button></div></header>
+<main>
+<aside id="left">
+<div class="ltop"><h2>图纸与标定</h2><button class="bare" data-act="projects" data-icon="box">样例</button></div>
+<div id="info"></div>
+<div id="calib"></div>
+<div id="leftbody"></div>
+</aside>
+<section id="center">
+<div class="viewbar">
+<div class="switch" id="modes"></div>
+<div class="row" id="history">
+<button data-act="undo" data-icon="undo" title="撤销 Ctrl+Z"></button><button data-act="redo" data-icon="redo" title="重做 Ctrl+Y"></button>
+<button data-act="layers" data-icon="layers" title="图层"></button><button data-act="full" data-icon="expand" title="展开工作区"></button></div>
+</div>
+<div id="workspace">
+<div id="viewport"><svg xmlns="http://www.w3.org/2000/svg" id="paper" role="img" aria-label="可编辑户型图"></svg></div>
+<div id="model" hidden></div>
+<div id="context"></div>
+<div id="north"></div>
+<div id="zoombar"></div>
+<div id="scale"></div>
+<div id="coor"></div>
+<div id="leg"></div>
+</div>
+<div id="notice"><div></div></div>
+<div id="footer"></div>
+</section>
+<aside id="right">
+<div id="tabs" class="row"></div>
+<div id="panel"></div>
+<div id="reportfoot"><button data-act="baseline" data-icon="compare" class="edge">设为原案</button><button data-act="report" data-icon="file" class="primary">生成报告</button></div>
+</aside></main>
+<nav id="mobile"><button data-act="left" data-icon="grid">工具</button><button data-act="mid" data-icon="plan">图纸</button><button data-tab="eval" data-icon="list">评价</button><button data-tab="map" data-icon="compass">方位</button><button data-tab="edit" data-icon="edit">属性</button></nav>
+<dialog id="box"><div class="titlebar"><h2 id="dialogtitle"></h2><button aria-label="关闭" title="关闭" data-act="close" data-icon="x"></button></div><div id="pop"></div></dialog>
+<input hidden type="file" accept=".pdf,.dxf,.json,.png,.jpg,.jpeg,.webp,.bmp,image/png,image/jpeg,image/webp" id="file">
+<div id="mask" hidden><div class="loader"></div><b id="busy">分析图纸中</b></div>
+<div id="toast" hidden role="status"></div>
+<div id="drag" hidden>松开载入图纸或项目</div>
+<script>__THREE__</script><script>__IMPORT__</script><script>__CODE__</script></body></html>
