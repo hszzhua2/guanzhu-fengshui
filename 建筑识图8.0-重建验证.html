@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.0 · 从图纸到可编辑模型</title><style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:4vw;background:#f6f7f2;color:#193e35;font:15px/1.85 'Microsoft YaHei UI',sans-serif}header,section{border:1px solid #dde5dd;margin:18px 0;background:#fffefa;border-radius:18px;padding:clamp(16px,3vw,36px)}header{background:#164c43;color:#fff}h1,h2{font-family:'Songti SC',SimSun,serif;margin:0}h1{font-size:clamp(25px,3vw,36px)}h2{font-size:23px}small{letter-spacing:3px}p{margin:12px 0}.list{overflow:auto;border-radius:9px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid #e2e8df;padding:10px 12px;text-align:left}th{background:#eaf1e9}tr:hover{background:#f5f5e9}a{color:#155c50;margin-right:12px}header a{display:inline-block;border-radius:8px;background:white;text-decoration:none;padding:7px 14px;margin:5px 7px 0 0}img{width:min(100%,820px);display:block;margin:16px auto}
+</style></head><body><header><small>观筑　/　识图分析 8.0</small><h1>24 户图纸重建与工程回读</h1><p>24 份工程均能重新载入，24 个 GLB 均通过文件结构和浮点数检查。6 张图筛出唯一入户候选，另外 18 张需要指定入口或修正几何。即便只有一个候选，也要对照原图确认。</p>
+<a href="建筑风水-图纸分析工作台.html#demo8" target="_blank" rel="noopener">识别 d433 原图 ↗</a><a href="研习台/24户复核.csv" download>下载逐户结果</a></header>
+<section><h2>01　几何调整能改善多少</h2><p>对已有识别结果做几何校正。沿开口原轴补接近端，按墨线证据合并重复细边，在中国住宅清样中让有墙线支持的分区边贴合墙轴。保留斜向、无墙分隔和不满足约束的边线。每次重建后根据当前图元重新计算门窗归属和通行关系。</p><div class="list"><table><thead><tr><th>组别</th><th>样本</th><th>分区 7.0</th><th>分区 8.0</th><th>双端 7.0</th><th>双端 8.0</th><th>唯一候选</th><th>贴合墙轴的分区</th></tr></thead><tbody><tr><td>开发组</td><td>12</td><td>85.82%</td><td>86.45%</td><td>129/146</td><td>134/146</td><td>4</td><td>109</td></tr><tr><td>预留组</td><td>12</td><td>84.93%</td><td>85.54%</td><td>139/156</td><td>141/156</td><td>2</td><td>109</td></tr></tbody></table></div>
+<p>开发组用于选择墙轴策略，预留组未参与该策略调试。分区指标是以原始功能色块为参照，在 96 × 96 网格汇总交并集，再对七类室内区域取平均值。两端接墙只核对已检出开口的几何关系，无法衡量漏检、误检或真实开门方向。</p>
+<p>7.0 和 8.0 在同一批原图运行。冻结原有 1,000 套样本后，以固定种子 81473 抽取两居一卫、三居一卫、三居两卫、四居两卫各 6 套。剔除文件重复和功能图指纹近似样本，包括水平与垂直镜像。功能标注只用于筛选和事后计分。模型推理只接收黑白原图，关闭本机纠错记忆。</p></section>
+<section><h2>02　四居 d433 的操作验证</h2><p>经浏览器导入原图，识别出 35 段墙、14 个开口和 10 个房间分区。在原图对照中确认入户门，测试撤销、重做，并逐室对照功能色块确认 10 个房间用途，随后下载并重开 JSON 工程，导出全高 GLB。确认入口后 10 个分区均有路径。此处未给通行者设置净宽，不能据此判定无障碍通行。</p><img src="研习台/对照.png" alt="原始黑白户型与自动重建三维模型"><p>示例没有实测比例与真北，层高采用 2.9 米默认值。演示用工程保留墙线、家具等未核实候选。请先确认尺度、方向、户界与用途，再进行涉及实际尺寸和方位的评价。</p><a href="研习台/d433.jpg" download>原始图纸</a><a href="研习台/d433-核对工程.json" download>可编辑工程</a><a href="研习台/d433-全高示意.glb" download>三维模型</a></section>
+<section><h2>03　逐户检查记录</h2><p>每份工程按当前工程格式重新读入，核对图元数量。每个模型检查房间多边形、GLB 文件头、长度、非空网格和浮点数。这里没有实测三维真值，无法由此推断施工尺寸精度。</p><div class="list"><table><thead><tr><th>组别</th><th>编号</th><th>类型</th><th>房间数</th><th>开口数</th><th>双端接墙 7.0</th><th>双端接墙 8.0</th><th>唯一入户候选</th><th>网格数</th><th>工程回读</th></tr></thead><tbody><tr><td>开发</td><td>d433</td><td>4BR2WC</td><td>10</td><td>14</td><td>14</td><td>14</td><td>有</td><td>73</td><td>通过</td></tr><tr><td>开发</td><td>c105</td><td>3BR2WC</td><td>10</td><td>14</td><td>14</td><td>14</td><td>有</td><td>77</td><td>通过</td></tr><tr><td>开发</td><td>b236</td><td>3BR1WC</td><td>9</td><td>10</td><td>9</td><td>10</td><td>待指定</td><td>61</td><td>通过</td></tr><tr><td>开发</td><td>d351</td><td>4BR2WC</td><td>10</td><td>13</td><td>13</td><td>13</td><td>待指定</td><td>70</td><td>通过</td></tr><tr><td>开发</td><td>d158</td><td>4BR2WC</td><td>10</td><td>16</td><td>15</td><td>15</td><td>待指定</td><td>75</td><td>通过</td></tr><tr><td>开发</td><td>c107</td><td>3BR2WC</td><td>9</td><td>15</td><td>14</td><td>14</td><td>有</td><td>77</td><td>通过</td></tr><tr><td>开发</td><td>b135</td><td>3BR1WC</td><td>8</td><td>12</td><td>11</td><td>12</td><td>待指定</td><td>63</td><td>通过</td></tr><tr><td>开发</td><td>b395</td><td>3BR1WC</td><td>10</td><td>10</td><td>7</td><td>8</td><td>待指定</td><td>63</td><td>通过</td></tr><tr><td>开发</td><td>c150</td><td>3BR2WC</td><td>10</td><td>14</td><td>13</td><td>13</td><td>有</td><td>76</td><td>通过</td></tr><tr><td>开发</td><td>a177</td><td>2BR1WC</td><td>9</td><td>9</td><td>5</td><td>6</td><td>待指定</td><td>56</td><td>通过</td></tr><tr><td>开发</td><td>a61</td><td>2BR1WC</td><td>7</td><td>10</td><td>8</td><td>8</td><td>待指定</td><td>62</td><td>通过</td></tr><tr><td>开发</td><td>a976</td><td>2BR1WC</td><td>7</td><td>9</td><td>6</td><td>7</td><td>待指定</td><td>55</td><td>通过</td></tr><tr><td>预留</td><td>d387</td><td>4BR2WC</td><td>11</td><td>18</td><td>18</td><td>18</td><td>有</td><td>81</td><td>通过</td></tr><tr><td>预留</td><td>b175</td><td>3BR1WC</td><td>9</td><td>10</td><td>9</td><td>9</td><td>待指定</td><td>66</td><td>通过</td></tr><tr><td>预留</td><td>b95</td><td>3BR1WC</td><td>8</td><td>12</td><td>8</td><td>9</td><td>待指定</td><td>63</td><td>通过</td></tr><tr><td>预留</td><td>b824</td><td>3BR1WC</td><td>9</td><td>13</td><td>13</td><td>13</td><td>待指定</td><td>63</td><td>通过</td></tr><tr><td>预留</td><td>d319</td><td>4BR2WC</td><td>11</td><td>17</td><td>16</td><td>16</td><td>待指定</td><td>86</td><td>通过</td></tr><tr><td>预留</td><td>d345</td><td>4BR2WC</td><td>11</td><td>15</td><td>15</td><td>15</td><td>待指定</td><td>85</td><td>通过</td></tr><tr><td>预留</td><td>c206</td><td>3BR2WC</td><td>9</td><td>13</td><td>13</td><td>13</td><td>待指定</td><td>71</td><td>通过</td></tr><tr><td>预留</td><td>c163</td><td>3BR2WC</td><td>9</td><td>15</td><td>14</td><td>14</td><td>有</td><td>72</td><td>通过</td></tr><tr><td>预留</td><td>c248</td><td>3BR2WC</td><td>9</td><td>13</td><td>13</td><td>13</td><td>待指定</td><td>75</td><td>通过</td></tr><tr><td>预留</td><td>a12</td><td>2BR1WC</td><td>9</td><td>10</td><td>7</td><td>7</td><td>待指定</td><td>55</td><td>通过</td></tr><tr><td>预留</td><td>a757</td><td>2BR1WC</td><td>7</td><td>11</td><td>7</td><td>8</td><td>待指定</td><td>61</td><td>通过</td></tr><tr><td>预留</td><td>a583</td><td>2BR1WC</td><td>8</td><td>9</td><td>6</td><td>6</td><td>待指定</td><td>54</td><td>通过</td></tr></tbody></table></div></section>
+<section><h2>04　复杂图纸仍需校对</h2><p>另重跑 7.0 研究用的 6 张高层和别墅图纸。这些图纸与上表的清样分开统计。后 3 张有较多开口未接墙，别墅图没有读出中文房名。优先裁切到单层单户，再复核分区、门窗与比例。</p><div class="list"><table><thead><tr><th>编号</th><th>项目</th><th>类型</th><th>房名候选</th><th>分区候选</th><th>至少一端接墙</th></tr></thead><tbody><tr><td>CNX018</td><td>星河盛境都荟大厦</td><td>高层住宅</td><td>7</td><td>13</td><td>8/8</td></tr><tr><td>CNX021</td><td>星河盛境都荟大厦</td><td>高层住宅</td><td>7</td><td>12</td><td>10/10</td></tr><tr><td>CNX022</td><td>星河盛境都荟大厦</td><td>高层住宅</td><td>7</td><td>11</td><td>11/11</td></tr><tr><td>CNX027</td><td>深铁璟城</td><td>高层住宅</td><td>9</td><td>5</td><td>3/6</td></tr><tr><td>CNX028</td><td>深铁璟城</td><td>高层住宅</td><td>8</td><td>6</td><td>2/5</td></tr><tr><td>CNX042</td><td>维港·星岸</td><td>别墅</td><td>0</td><td>3</td><td>1/2</td></tr></tbody></table></div><p>原始图样仅供本地研究，详见<a href="中国住宅专项库/专项参考来源.md">专项参考来源</a>。未将其计入预留组。</p></section>
+<section><h2>来源与适用范围</h2><p>zc z (2025). Dataset of A Conditional Diffusion Model Framework for Automated Residential Floorplan Generation. Mendeley Data V1. <a href="https://doi.org/10.17632/c49bkshg2w.1">数据集</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>本次完成抽样、矢量重建、三维推演和统计。其他模型与图库沿用各自许可，参见<a href="中国住宅专项库/4.0-数据说明.md">说明</a>。传统风水用作文化与设计讨论，采光、疏散、结构等需要另行核验。</p></section><!-- skin8 --><style>:root{--jade:#13584c!important;--forest:#153e36!important;--ink:#183b34!important;--clay:#ac5034!important;--paper:#fffefa!important;--bg:#f7f7f2!important;--pale:#e6f0e9!important;--line:#dce4dc!important;--border:#dce4dc!important;--green:#13584c!important;--soft:#eff3eb!important;--serif:"Songti SC","Source Han Serif SC","SimSun",serif!important}
+html body{accent-color:#13584c}button,a,input,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #b75b3c;outline-offset:2px}
+body.mini8{background:#f3f5ed;color:#1b3e36;font:15px/1.7 "Microsoft YaHei UI",sans-serif;--color-background-primary:#fffffb;--color-text-primary:#173d36;--color-text-secondary:#65776d;--color-border-secondary:#c6d5ce;--color-border-tertiary:#dce4dc;--color-background-secondary:#eff4eb}
+.mini8 article{max-width:900px;margin:4vh auto;padding:4vw;background:#fffefa;border-radius:22px}.mini8 h1{font:700 28px var(--serif);margin-top:0}.mini8 button{background:white;border:1px solid #a5bdb1;border-radius:8px;padding:8px 14px;cursor:pointer}.mini8 button[aria-pressed=true]{background:var(--jade)!important;color:white!important}.mini8 svg{max-width:100%}
+@media(prefers-reduced-motion:no-preference){button,a{transition:background-color .17s ease,color .17s,box-shadow .16s,translate .15s}button:active:not(:disabled),a:active{translate:0 1.6px}.touch8{width:12px;height:12px;border-radius:50%;background:#689c85;box-shadow:0 0 0 1px #d5e6da9c;opacity:0;position:fixed;pointer-events:none;z-index:2147483647;animation:tap8 .33s ease-out}@keyframes tap8{from{scale:.2;opacity:.45}to{scale:4.8;opacity:0}}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+</style><script>(()=>{
+'use strict';
+const key=decodeURIComponent(location.hash.slice(1)),one=s=>document.querySelector(s);
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('button,a')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const t=document.createElement('span');t.className='touch8';t.style.left=e.clientX-6+'px';t.style.top=e.clientY-6+'px';
+ const el=e.target.closest('dialog')||document.body;el.appendChild(t);setTimeout(()=>t.remove(),380)
+},true);
+if(one('[data-part="main"]')){
+ if(key.startsWith('q-')){
+  const id=key.slice(2),q=one('#query');
+  if(id.startsWith('CNX')){
+   const r=list.find(t=>t.id===id);
+   if(r)Array.from(document.querySelectorAll('[data-part]')).find(b=>r.category.startsWith(b.dataset.part))?.click()
+  }
+  q.value=id;q.dispatchEvent(new Event('input'));
+  Array.from(document.querySelectorAll('[data-key]')).find(t=>t.dataset.key===id)?.click()
+ }else if(/^[234]BR[12]WC$/.test(key)){
+  one('#type').value=key;one('#type').dispatchEvent(new Event('input'))
+ }else if(['高层住宅','乡村','传统院落','别墅'].includes(key))one('[data-part="'+key+'"]')?.click()
+}
+if(one('#controls #angle')){
+ if(['mark','angle'].includes(key))one('#'+key).click();
+ if(key.startsWith('q-')){
+  const id=key.slice(2),q=one('#search');q.value=id;q.dispatchEvent(new Event('input'));
+  Array.from(document.querySelectorAll('[data-id]')).find(t=>t.dataset.id===id)?.click()
+ }
+}
+if(key==='terms8'&&typeof glossary==='function')glossary();
+if(key==='list8'&&typeof catalog==='function')catalog();
+if(typeof review8==='function'){
+ let last=false;
+ const notify=()=>{if(parent!==window&&last!==dirty){last=dirty;parent.postMessage({type:'dirty8',dirty:last},'*')}};
+ setInterval(notify,280);
+ addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+}
+})();
+</script></body></html>
