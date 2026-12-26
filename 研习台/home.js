@@ -94,7 +94,7 @@ function render(){geoClean();
   h=sub(k,'两套千户图库，另有 42 张专项参考图样。可按户型浏览，或直接搜索样本编号。',upload)+grid(ids('cn intl'),'two')+heading('中国住宅分类')+grid(list(k,'户型筛选').filter(q=>q.id.startsWith('ct')).slice(0,4).map((q,i)=>({...q,pic:'cn',index:i})),'houseTypes')+lines(list(k,'户型筛选').slice(4));
  }else if(k==='cases'){
   const tags=['全部','住区规划','山水选址','聚落规划','街巷与住宅','城市空间'];
-  h=sub(k,'打开案例看卫星影像和标注，切换三维地形读剖面，再对照建筑模型。',link('打开三维案例馆','archive'))+tabs(tags)+atlasMarkup();
+  h=sub(k,'打开案例，在卫星影像、地形和建筑叠合的三维场景中读龙、穴、砂、水与明堂。',link('打开三维案例馆','archive'))+tabs(tags)+atlasMarkup();
   h+=grid(!filter||filter==='全部'?list(k).filter(q=>q.id!=='archive'):list(k,filter))
  }else if(k==='files'){
   const tags=['全部',...new Set(list(k).map(a=>a.tag))];
@@ -137,7 +137,7 @@ function openItem(id){
  }
  route('view/'+id)
 }
-function showViewer(q,pane='map'){
+function showViewer(q,pane='fusion'){
  const detail=q.cat==='cases'&&q.id!=='archive',changed=opened?.id!==q.id;
  closeDialogs();geoClean();releaseDetail();
  if(!opened){prior=window.scrollY;lastPage=detail&&!page.childElementCount?'cases':current}
@@ -161,7 +161,7 @@ function navigate(){
   const [,key,sub]=s.split('/');
   let a=lookup(key==='archive'?'case9':key);
   if(a&&a.kind!=='download'&&a.kind!=='pdf'){
-   const pane=key==='archive'?'model':sub==='terrain'||sub==='model'?sub:'map';
+   const pane=key==='archive'?'model':['terrain','model','map'].includes(sub)?sub:'fusion';
    if(key==='archive')history.replaceState(null,'','#view/case9/model');
    showViewer(a,pane);return
   }
@@ -184,7 +184,7 @@ window.addEventListener('message',e=>{
  if(!frame||e.source!==frame.contentWindow)return;
  if(e.data?.type==='gallery-scene'&&casePane==='model'&&matches8(opened)){
   const id=e.data.scene;if(!Number.isInteger(id)||!sites[id]||id===geoId)return;
-  geoId=id;const next=caseRecord(id);opened=next;idx=terrainNotes[id].point-1;sectionAngle=terrainNotes[id].bearing;
+  geoId=id;sectionWord=null;const next=caseRecord(id);opened=next;idx=terrainNotes[id].point-1;sectionAngle=terrainNotes[id].bearing;
   history.replaceState(null,'','#view/'+next.id+'/model');frame.title=next.name;updateCaseHeader(next,'model');
   recent=[next.id,...recent.filter(i=>i!==next.id)].slice(0,12);store('recent',recent)
  }

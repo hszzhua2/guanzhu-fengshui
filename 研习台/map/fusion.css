@@ -1,0 +1,110 @@
+.fusionView{display:grid;grid-template-columns:minmax(0,1fr) clamp(375px,29vw,460px);grid-template-rows:100%;height:100%;background:#fbfbf5}
+.globe{isolation:isolate;position:relative;overflow:hidden;min-width:0;min-height:0;background:radial-gradient(ellipse at 46% 36%,#f9f9eb,#c7d9d2)}
+#fusionCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-4px}
+#fusionCanvas.hand{cursor:move}#fusionCanvas:active{cursor:grabbing}
+#liveLayer{position:absolute;pointer-events:none;top:0;left:0;width:1280px;height:1280px;opacity:0;z-index:-1}
+#worldLabels,#worldLabels>svg{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#worldLabels>svg{filter:drop-shadow(0 1px 3px #14231a90)}
+.worldPin{pointer-events:auto;position:absolute;left:0;top:0;box-shadow:0 3px 10px #0e271e43;border-radius:18px;border:1px solid #ffffffe0;background:#fffff9f5;color:#143e34;padding:3px 11px 3px 3px;gap:6px;line-height:1.28;white-space:nowrap;max-width:min(217px,46%);font-size:13px;font-weight:600;transition:color .16s,background-color .16s,box-shadow .16s}
+.worldPin b,.fusionInfo em{color:white;background:var(--tone);display:inline-flex;align-items:center;justify-content:center;border-radius:20px;min-width:24px;height:24px;padding:0 5px;font-size:13px;font-weight:600;font-style:normal;flex-shrink:0}
+.worldPin span{overflow:hidden;text-overflow:ellipsis}
+.worldPin.picked,.worldPin:hover{background:var(--tone);color:white;box-shadow:0 0 0 3px #ffffff63,0 5px 12px #13221c48;z-index:2}
+.worldPin.picked b,.worldPin:hover b{background:#fffef5;color:var(--tone)}
+.worldPin.distant:after{content:'➜';transform:rotate(var(--dir));font-size:14px}
+.sceneHUD,.north3{position:absolute;display:flex;gap:3px;padding:4px;border-radius:12px;background:#fffefaf7;box-shadow:0 2px 14px #102d262a}
+.sceneHUD button,.sceneHUD select{font:600 13px/1.3 "Microsoft YaHei UI",system-ui;color:var(--ink);background:transparent;cursor:pointer;border:none;min-height:33px;padding:0 11px;border-radius:8px}
+.sceneHUD select{padding:0 3px 0 8px;margin-right:3px}
+.sceneHUD button:hover,.sceneHUD select:hover{background:var(--light)}
+.sceneHUD button[aria-pressed=true]{background:var(--green);color:white}
+.sceneLayers{left:17px;top:16px}
+.sceneZoom{right:17px;bottom:39px;flex-direction:column}
+.sceneZoom button{padding:0 5px;font-size:20px}
+.sceneZoom #pan3{font-size:12px}
+.sceneTools{left:17px;bottom:39px}
+.north3{right:19px;top:16px;align-items:center;justify-content:center;flex-direction:column;width:48px;height:57px;gap:0;font-size:12px;font-weight:600}
+.north3 i{width:18px;height:24px;background:linear-gradient(90deg,#a54325 50%,#d9794b 50%);clip-path:polygon(50% 0,100% 100%,50% 77%,0 100%);transform:rotate(var(--heading))}
+#scale3{position:absolute;pointer-events:none;bottom:93px;left:19px;border:2px solid white;border-top:0;color:white;text-shadow:0 1px 4px black;font:600 12px system-ui;padding:0 3px 2px;white-space:nowrap;box-shadow:0 2px 1px #0002;background:#001d1957;text-align:center}
+.sceneStatus{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;line-height:1.45;color:#274337;background:#fffefae6;padding:4px 12px}
+.sceneStatus>span:first-child{white-space:nowrap}
+#liveCredit{text-align:right}
+#liveCredit a,.fusionInfo a{color:#245d51;text-decoration:underline;text-underline-offset:2px;display:inline;overflow:visible}
+.fusionInfo{padding:20px 23px 24px;min-height:0;min-width:0;overflow:auto;background:var(--white);border-left:1px solid var(--line);scrollbar-width:thin}
+.fusionInfo h2{margin:7px 0 2px;font:700 clamp(21px,1.65vw,27px)/1.45 var(--serif)}
+.sceneScope,.position3,.sceneHint,.sceneFine,.fusionCredit,.fusionSources,.fusionInfo details{font-size:12px;color:#536d61;line-height:1.75}
+.termList,.studyNav,.recordTop,.recordName{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.termList{margin:15px 0}
+.termList button{flex:1;min-width:39px;border-radius:9px;line-height:36px;font-weight:600;background:#eef2eb;font-size:15px}
+.termList button[aria-pressed=true],.termList button:hover{background:var(--tone);color:white}
+#lecture3 h3{display:flex;align-items:center;gap:9px;margin:0;font:700 19px/1.45 var(--serif)}
+#lecture3 p,.refTask{color:#2d4f45;line-height:1.85;font-size:14px;margin:7px 0 10px}
+.refTask{padding:8px 12px;border-left:3px solid #bb6b3a;background:#faf4e8;font-size:13px}
+.position3{margin-top:4px;font-variant-numeric:tabular-nums}
+#lecture3 blockquote{background:#f4f2e8;border-radius:12px;padding:13px 14px;margin:10px 0 9px;color:#4e4634}
+#lecture3 blockquote strong{font:700 16px/1.65 var(--serif)}
+#lecture3 blockquote a{margin:4px 0 8px;color:#765636;display:block;line-height:1.6;font-size:11.5px;text-decoration:none}
+#lecture3 blockquote a:hover{text-decoration:underline}
+#lecture3 blockquote span{display:block;font-size:13px;color:#514d42;line-height:1.75}
+.studyNav{margin:10px 0 14px}
+.studyNav button,#record3 button{font-size:13px;font-weight:600;color:var(--green);padding:4px 0}
+.studyNav button:hover,#record3 button:hover{text-decoration:underline}
+#record3{background:#ebf2ec;border-radius:12px;padding:13px 15px;font-size:13px}
+.recordTop span{font-size:11px;color:#4d6d5f}
+.recordName{margin:4px 0 2px}
+.recordName button{text-align:left}
+.recordName a{font-size:11px;flex-shrink:0}
+.recordDims,.pickedHeight{font-size:12.5px;color:#38584a;line-height:1.75}
+.fusionInfo details{cursor:pointer;margin-top:5px}
+.sceneHint{margin-top:10px}
+.fusionSources p{margin:6px 0}
+.fusionSources>a{display:block;font-size:12px;margin:4px 0}
+#saveFusion{width:100%;margin:12px 0 6px;height:41px}
+#saveFusion:disabled{opacity:.55;cursor:wait}
+.sceneFine,.fusionCredit{font-size:11px}
+.fusionCredit{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+@media(min-width:901px) and (max-height:795px){
+ .fusionInfo{padding:14px 19px}.termList{margin:9px 0 12px}#lecture3 p{font-size:13px;line-height:1.75}#lecture3 blockquote{padding:10px 13px}#lecture3 blockquote span{font-size:12px}.studyNav{margin:7px 0}.fusionInfo h2{margin-top:4px}
+}
+@media(max-width:970px){
+ .caseTabs button{padding:0 10px;font-size:13px}
+ .switchCase select{max-width:29vw}
+}
+@media(max-width:900px) and (min-height:531px){
+ .fusionView{height:auto;grid-template-rows:clamp(385px,51dvh,640px) auto;grid-template-columns:100%}
+ .fusionInfo{overflow:visible;padding:16px 5vw 20px;border:0}
+ .caseTabs svg{display:none}
+}
+@media(max-width:695px){
+ .caseTabs button{flex:1;gap:2px;font-size:13px;padding:0;letter-spacing:0}.caseTabs svg{display:none}
+ .switchCase select{max-width:71vw}
+ .fusionInfo{padding:13px 15px 24px}
+ .termList{margin:10px 0}.termList button{line-height:32px;font-size:14px}
+ .worldPin{font-size:11px;gap:4px;padding:2px 8px 2px 2px;max-width:42%}
+ .worldPin b{font-size:11px;height:21px;min-width:21px}
+ .sceneLayers{left:9px;top:8px}
+ .sceneZoom{right:9px;bottom:36px}
+ .sceneTools{left:9px;bottom:36px}
+ .sceneHUD{border-radius:10px;padding:3px}
+ .sceneHUD button,.sceneHUD select{min-height:29px;padding:0 8px;font-size:12px}
+ .sceneZoom button{padding:0 5px;font-size:16px}
+ .north3{top:8px;right:9px;height:44px;width:36px;font-size:10px}
+ .north3 i{height:19px;width:14px}
+ .sceneStatus{font-size:9px;padding:3px 7px}
+ #scale3{bottom:77px;left:11px;font-size:10px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .fusionView{grid-template-columns:minmax(0,1fr) minmax(265px,38vw)}
+ .fusionInfo{padding:12px}
+ .caseTabs button{padding:0 6px;font-size:12px}
+ .sceneLayers,.sceneTools{left:7px}
+ .sceneHUD button,.sceneHUD select{font-size:11px;padding:0 6px}
+}
+
+.reliable{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;color:#2d554a;cursor:pointer;padding:10px 0 1px}
+.reliable input{accent-color:var(--green);width:15px;height:15px;margin:0}
+.reliable span{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums}
+
+#measureStroke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#measureTip{position:absolute;top:68px;left:17px;font-size:12px;line-height:1.55;padding:7px 11px;border-radius:9px;background:#183e37e8;color:#fffdfa;pointer-events:none;max-width:80%}
+#fusionCanvas.ruler{cursor:crosshair}
+@media(max-width:695px){#measureTip{left:10px;top:50px}.sceneLayers button{padding:0 7px}}
+@media(max-width:375px){.sceneLayers button,.sceneLayers select{padding:0 5px;font-size:11px}}

@@ -17,7 +17,7 @@ function atlasMarkup(detail){
  <div class="geoTiny">${esc(scope)}</div>
  <div id="steps8"></div>
  ${detail?previewPanel(ctx):''}
- <div class="geobottom"><button class="primary" data-model="${q.id}">${refs8[q.id]?'进入方案推演':'对照建筑模型'} ${icon('arrow',16)}</button>${detail?'':`<button data-terrain="${q.id}">三维地形</button>`}<button id="step8">下一点 ${icon('right',15)}</button></div>
+ <div class="geobottom"><button class="primary" data-open="${q.id}">三维实景 ${icon('arrow',16)}</button>${detail?'':`<button data-terrain="${q.id}">三维地形</button>`}<button id="step8">下一点 ${icon('right',15)}</button></div>
  <div class="geolinks"><a target="_blank" rel="noopener" id="loc8">查看坐标 ↗</a> ${a.source.map((s,i)=>`<a target="_blank" rel="noopener" href="${s}">地名参考${a.source.length>1?i+1:''} ↗</a>`).join('')}</div>
  <details class="geoSources"><summary>查阅案例文献 · ${a.refs.length}</summary>${a.refs.map(([t,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</details>
  ${detail?`<div class="geoFoot">编号可点选，圆圈为观察范围，虚线为阅读顺序。影像包括卫星和航拍资料，坐标为 WGS84 近似值。<br>地形 · ${terrainCredit}</div>`:''}
@@ -55,9 +55,10 @@ function initAtlas(detail,onPoint){
   const on=btn.getAttribute('aria-pressed')==='true';
   cutLayer.clearLayers();
   if(!on)return;
-  const section=grid.section(points[idx].at,sectionAngle);
+  const section=grid.section(sectionWord?FUSION_TEXT.sites[ctx.n][sectionWord].at:points[idx].at,sectionAngle);
   const xy=([x,s])=>[d.north-(s/d.size+.5)*(d.north-d.south),d.west+(x/d.size+.5)*(d.east-d.west)];
   const ends=[xy(section.points[0]),xy(section.points.at(-1))];
+  if(sectionWord)L.circleMarker(xy(section.origin),{radius:5,weight:2,color:'white',fillColor:'#c14c2a',fillOpacity:1}).bindTooltip(sectionWord+' · '+FUSION_TEXT.sites[ctx.n][sectionWord].name,{permanent:true,direction:'bottom',offset:[0,8]}).addTo(cutLayer);
   L.polyline(ends,{weight:5,color:'#fff7de',interactive:false}).addTo(cutLayer);
   L.polyline(ends,{weight:2.5,color:'#b33d16',interactive:false}).addTo(cutLayer);
   ends.forEach((p,i)=>L.marker(p,{interactive:false,icon:L.divIcon({className:'endCut',iconSize:[22,22],html:i?'B':'A'})}).addTo(cutLayer));
@@ -74,7 +75,7 @@ function initAtlas(detail,onPoint){
   $('ink8').classList.toggle('on',showInk);$('ink8').setAttribute('aria-pressed',showInk);$('ink8').textContent=showInk?'隐藏标注':'显示标注'
  }
  function focus(n,move=false){
-  idx=n;onPoint?.(n);trace();const p=points[n];if(move)showInk=true;ink();
+  idx=n;if(move)sectionWord=null;onPoint?.(n);trace();const p=points[n];if(move)showInk=true;ink();
   $('steps8').innerHTML=points.map((t,i)=>`<button class="step ${i===n?'selected':''}" data-stop="${i}" aria-pressed="${i===n}"><b>${i+1}</b><span>${t.title}${i===n?`<small>${t.body}</small>`:''}</span></button>`).join('');
   $('loc8').href='https://www.openstreetmap.org/?mlat='+p.at[0]+'&mlon='+p.at[1]+'#map='+a.zoom+'/'+p.at.join('/');
   $('loc8').textContent=p.at.map(x=>x.toFixed(5)).join(', ')+' ↗';

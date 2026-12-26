@@ -34,17 +34,17 @@ function caseContext(q){
 }
 const terrainCredit='<a target="_blank" rel="noopener" href="研习台/map/DEM.md">Mapzen · USGS SRTM / GMTED2010 ↗</a>';
 const km=m=>Number((m/1000).toFixed(2))+' km';
-let releaseDetail=()=>{},casePane='',sectionAngle=null;
+let releaseDetail=()=>{},casePane='',sectionAngle=null,sectionWord=null;
 function updateCaseHeader(q,pane){
  $('crumb').textContent='规划案例　/　'+q.name;
  document.title=q.name+' · 观筑';
  $('viewerSave').dataset.star=q.id;$('viewerSave').classList.toggle('on',fav.has(q.id));
- $('newtab').href='#view/'+q.id+(pane==='map'?'':'/'+pane);
+ $('newtab').href='#view/'+q.id+(pane==='fusion'?'':'/'+pane);
  const seq=planningCases();
  $('caseNav').innerHTML=`<div class="switchCase"><button id="casePrev" aria-label="上一个案例">${icon('left',17)}</button>
  <select id="chooseCase" aria-label="选择规划案例">${seq.map((r,i)=>`<option value="${r.id}" ${q.id===r.id?'selected':''}>${String(i+1).padStart(2,'0')}　${esc(r.name)}</option>`).join('')}</select>
  <button id="caseNext" aria-label="下一个案例">${icon('right',17)}</button></div>
- <div class="caseTabs">${[['map','plans','实景地图'],['terrain','cases','三维地形'],['model','model',refs8[q.id]?'方案推演':'建筑模型']].map(([key,ic,name])=>`<button data-pane="${key}" aria-pressed="${pane===key}">${icon(ic,17)}${name}</button>`).join('')}</div>`;
+ <div class="caseTabs">${[['fusion','model','三维实景'],['map','plans','实景地图'],['terrain','cases','地形剖面'],['model','orbit',refs8[q.id]?'方案推演':'建筑示意']].map(([key,ic,name])=>`<button data-pane="${key}" aria-pressed="${pane===key}">${icon(ic,17)}${name}</button>`).join('')}</div>`;
  $('chooseCase').onchange=e=>switchPane(e.target.value,pane);
  const seek=step=>switchPane(seq[(seq.indexOf(q)+step+seq.length)%seq.length].id,pane);
  $('casePrev').onclick=()=>seek(-1);$('caseNext').onclick=()=>seek(1)
@@ -52,7 +52,7 @@ function updateCaseHeader(q,pane){
 function switchPane(id,pane){
  if(opened?.unsaved&&!confirm('当前工程有未保存的修改。确认离开工作台？')){$('chooseCase').value=opened.id;return}
  if(opened?.id===id&&casePane===pane)return;
- history.replaceState(null,'','#view/'+id+(pane==='map'?'':'/'+pane));navigate()
+ history.replaceState(null,'','#view/'+id+(pane==='fusion'?'':'/'+pane));navigate()
 }
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-pane]'),t=e.target.closest('[data-terrain]'),model=e.target.closest('[data-model]');
@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{
 function mountCaseDetail(q,pane,changed){
  const c=caseContext(q),{a,key,grid,tip}=c;
  if(changed){
-  idx=tip.point-1;sectionAngle=tip.bearing;showInk=true;layerMode='sat'
+  idx=tip.point-1;sectionAngle=tip.bearing;sectionWord=null;showInk=true;layerMode='sat'
  }
  geoId=key;casePane=pane;
  const surface=$('surface');
@@ -71,6 +71,7 @@ function mountCaseDetail(q,pane,changed){
  updateCaseHeader(q,pane);
  const body=$('caseBody');
  $('loading').hidden=true;
+ if(pane==='fusion'){mountFusion(c,body);return}
  if(pane==='model'){
   const el=document.createElement('iframe');el.title=q.name;el.allow='fullscreen';el.src=matches8(q)?q.path.replace('#scene-','?v=dem1#scene-'):q.path;
   body.append(el);return
@@ -94,6 +95,8 @@ function previewPanel(c){
 }
 function mountRelief(c,body){
  const {q,d,a,tip,scope,grid,ref}=c;
+ const spatial=FUSION_TEXT.sites[c.n];
+ const cuts=a.points.concat(fusionWords.map(word=>({title:word+' · '+spatial[word].name,at:spatial[word].at,body:spatial[word].text})));
  body.innerHTML=`<div class="reliefBody">
  <section class="demStage">
  <canvas tabindex="0" id="mainDEM" aria-label="区域地形。拖动或用方向键旋转"></canvas>
@@ -106,7 +109,7 @@ function mountRelief(c,body){
  <div class="geoTop"><span>地形研读</span><span>${d.w} × ${d.h} 网格</span></div>
  <h2 id="terrainTitle">${tip.label}</h2><div class="geoTiny">${scope}</div>
  <p id="terrainGuide">${tip.hint}</p>
- <label class="field8">观察点<select id="sectionOrigin">${a.points.map((p,i)=>`<option value="${i}">${i+1}　${esc(p.title)}</option>`).join('')}</select></label>
+ <label class="field8">观察点<select id="sectionOrigin">${cuts.map((p,i)=>`<option value="${i}">${i+1}　${esc(p.title)}</option>`).join('')}</select></label>
  <label class="field8">剖面方位<input id="heading8" type="range" min="0" max="360" step=".1"><output id="bearingValue"></output></label>
  <div class="profile"><div><strong>A → B　高程剖面</strong><span id="distance"></span></div>
  <svg id="profile8" viewBox="0 0 324 132" role="img" aria-label="沿剖面从 A 到 B 的高程曲线"></svg>
@@ -124,16 +127,19 @@ function mountRelief(c,body){
  amps.forEach(b=>b.onclick=()=>setAmp(+b.dataset.amp));
  $('increase').onclick=()=>view.zoom(1.18);$('decrease').onclick=()=>view.zoom(1/1.18);
  $('demReset').onclick=()=>{view.reset();setAmp(view.state.exag)};
- $('sectionOrigin').onchange=e=>{idx=+e.target.value;cut()};
+ $('sectionOrigin').onchange=e=>{
+  const j=+e.target.value;sectionWord=j<3?null:fusionWords[j-3];if(!sectionWord)idx=j;cut()
+ };
  $('heading8').oninput=e=>{sectionAngle=+e.target.value;cut()};
- $('defaultCut').onclick=()=>{idx=tip.point-1;sectionAngle=tip.bearing;cut()};
+ $('defaultCut').onclick=()=>{sectionWord=null;idx=tip.point-1;sectionAngle=tip.bearing;cut()};
  function cut(){
   $('heading8').value=sectionAngle;$('bearingValue').value=sectionAngle.toFixed(1)+'°';
-  $('sectionOrigin').value=idx;
-  const recommended=idx===tip.point-1&&sectionAngle===tip.bearing;
-  $('terrainTitle').textContent=recommended?tip.label:a.points[idx].title+' · 自选剖面';
-  $('terrainGuide').textContent=recommended?tip.hint:'红点为当前观察点。从真北顺时针量至 B 端，比较两侧坡度。切回地图后点「显示剖面线」，可核对这条线穿过的街道、山地与水面。';
-  const data=grid.section(a.points[idx].at,sectionAngle);
+  const at=sectionWord?3+fusionWords.indexOf(sectionWord):idx,point=cuts[at];
+  $('sectionOrigin').value=at;
+  const recommended=!sectionWord&&idx===tip.point-1&&sectionAngle===tip.bearing;
+  $('terrainTitle').textContent=recommended?tip.label:point.title+' · 剖面';
+  $('terrainGuide').textContent=recommended?tip.hint:sectionWord?point.body:'红点为当前观察点。从真北顺时针量至 B 端，比较两侧坡度。切回地图后点「显示剖面线」，可核对这条线穿过的街道、山地与水面。';
+  const data=grid.section(point.at,sectionAngle);
   view.section(data);drawProfile(data,view)
  }
  setAmp(view.state.exag);cut();
