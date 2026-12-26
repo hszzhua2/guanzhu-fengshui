@@ -24,9 +24,18 @@ function liveDrape(geo,terrain,invalidate){
   try{context.getImageData(12,12,1,1)}catch{disable();return}
   const positions=terrain.attributes.position;
   const zoom=m.getZoom(),offset=m.layerPointToContainerPoint([0,0]);
-  for(let i=0;i<positions.count;i++){
-   const p=m.project(geo.ll(positions.getX(i),positions.getZ(i)),zoom).subtract(m.getPixelOrigin()).add(offset);
-   uv[2*i]=p.x/1280;uv[2*i+1]=1-p.y/1280
+  // The DEM is a regular longitude/latitude grid. Project one row and one
+  // column only. Web Mercator's easting does not depend on the latitude.
+  const origin=m.getPixelOrigin();
+  let columns=1;
+  while(columns<positions.count&&positions.getZ(columns)===positions.getZ(0))columns++;
+  for(let i=0;i<columns;i++){
+   const p=m.project(geo.ll(positions.getX(i),0),zoom);
+   uv[2*i]=(p.x-origin.x+offset.x)/1280
+  }
+  for(let start=0;start<positions.count;start+=columns){
+   const p=m.project(geo.ll(0,positions.getZ(start)),zoom),v=1-(p.y-origin.y+offset.y)/1280;
+   for(let j=0;j<columns;j++){uv[2*(start+j)]=uv[2*j];uv[2*(start+j)+1]=v}
   }
   loaded=true;invalidate(canvas,uv)
  }
@@ -60,5 +69,5 @@ function liveDrape(geo,terrain,invalidate){
    if(!m.hasLayer(layer))layer.addTo(m);copy();if(!layer.isLoading())schedule()
   },360)
  }
- return {update,dispose(){disposed=true;clearTimeout(timer);cancelAnimationFrame(frame);changes.disconnect();m.remove()}}
+ return {update,dispose(){disposed=true;clearTimeout(timer);cancelAnimationFrame(frame);changes.disconnect();disposeMap(m)}}
 }

@@ -1,3 +1,8 @@
+// Esri may deliver attribution after the Leaflet pane was destroyed.
+function disposeMap(map){
+ map.remove();
+ map.attributionControl=null
+}
 let atlas,geoId=5,idx=0,layerMode='sat',showInk=true,geoClean=()=>{};
 const matches8=q=>/^case\d+$/.test(q.id)&&sites[q.id.slice(4)];
 const geoChoices=()=>planningCases().filter(q=>!filter||filter==='全部'||q.tag===filter);
@@ -110,7 +115,7 @@ function initAtlas(detail,onPoint){
  document.querySelectorAll('[data-basemap]').forEach(b=>b.onclick=()=>basemap(b.dataset.basemap));
  personalNotes(m,refs8[geoId]?'district-'+refs8[geoId]:geoId);
  basemap(layerMode);focus(idx);let width=m.getSize().x;const ro=new ResizeObserver(()=>{if(dead)return;m.invalidateSize();if(Math.abs(m.getSize().x-width)>2){width=m.getSize().x;fit()}});ro.observe($('map8'));
- geoClean=()=>{dead=true;ro.disconnect();clearTimeout(slow);m.remove();atlas=null;geoClean=()=>{}}
+ geoClean=()=>{dead=true;ro.disconnect();clearTimeout(slow);disposeMap(m);atlas=null;geoClean=()=>{}}
 }
 function personalNotes(m,id){
  const key='geoMem'+id,btn=$('memo8'),layer=L.layerGroup().addTo(m);
