@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>观筑 · 建筑风水研习台</title><link rel="stylesheet" href="研习台/home.css"><link rel="icon" href="研习台/印.svg"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>观筑 · 建筑风水研习台</title><link rel="stylesheet" href="研习台/home.css"><link rel="icon" href="研习台/印.svg"><link rel="stylesheet" href="研习台/map/leaflet.css"><link rel="stylesheet" href="研习台/map/atlas.css"></head>
 <body>
 <header class="bar"><div class="wrap">
 <button class="brand" data-route="home" aria-label="观筑首页"><img src="研习台/印.svg" alt=""><strong>观筑</strong></button>
@@ -25,7 +25,7 @@
 <section id="content"></section>
 </main>
 <footer class="wrap"><span>观筑　·　建筑风水研习台</span><span>传统取法与居住条件分开核对　/　模型仅供研习与方案比较</span></footer>
-<div id="viewer" hidden><div class="viewerBar"><button data-go="back"><i data-ico="left"></i>返回</button><span id="crumb"></span><div>
+<div id="viewer" hidden><div class="viewerBar"><button data-go="back"><i data-ico="left"></i>返回</button><span id="crumb"></span><button id="toMap" hidden>地图讲解</button><div>
 <button id="viewerSave" aria-label="收藏" title="收藏"></button><a target="_blank" rel="noopener" id="newtab" title="独立打开" aria-label="独立打开"><i data-ico="external"></i></a></div></div>
 <div id="loading">正在打开…</div><div id="surface"></div></div>
 <dialog id="finder"><div class="input"><i data-ico="search"></i><input id="query" placeholder="搜索课程、术语、案例、报告或户型编号" autocomplete="off" aria-label="搜索"><button data-go="close" aria-label="关闭搜索"><i data-ico="close"></i></button></div><div id="results"></div></dialog>
@@ -35,5 +35,5 @@
 <p class="hint">建议使用清晰的单户平面图。识别后可核对户界、指定入户门，修正房间用途并导出三维模型。图片限 40 MB，PDF 和 DXF 限 110 MB。</p></dialog>
 <div id="dragmask" hidden>松开以导入图纸</div><div id="note" hidden role="status"></div>
 <input hidden type="file" id="localFile" accept=".png,.jpg,.jpeg,.bmp,.webp,.pdf,.dxf,.json">
-<script src="研习台/content.js"></script><script src="研习台/home.js"></script>
+<script src="研习台/content.js"></script><script src="研习台/map/leaflet.js"></script><script src="研习台/map/esri-leaflet.js"></script><script src="研习台/map/sites.js"></script><script src="研习台/map/atlas.js"></script><script src="研习台/home.js?v=map2"></script>
 <script src="研习台/scene.js" defer></script></body></html>

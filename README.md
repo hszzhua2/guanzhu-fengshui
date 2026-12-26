@@ -15,3 +15,9 @@
 - Three.js 遵循 [MIT](src/LICENSE)，PDF.js 采用 Apache-2.0，版权与许可保留在 src/geo-import.js。
 - zc z (2025)，[Mendeley Data V1](https://doi.org/10.17632/c49bkshg2w.1)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目进行了筛选、分区提取、三维重建和测试。见[中国住宅说明](中国住宅专项库/4.0-数据说明.md)。
 - Kalervo、Ylioinas、Häikiö、Karhu、Kannala (2019)，[CubiCasa5K v1.0](https://doi.org/10.5281/zenodo.2613548)。选编、衍生标注和相关辅助模型遵循 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，仅限非商业使用。见[图库许可](住宅户型图库1000/说明与许可.md)。
+
+## 实景读图
+
+[从宏村开始](https://hszzhua2.github.io/guanzhu-fengshui/#cases/5)。在规划案例中切换街道图和卫星影像。选择编号、浏览原始文献或进入对应三维场景。用「写注」保存个人观察，数据仅存于当前浏览器。底图和外部文献需要联网。
+
+坐标及讲解在 `研习台/map/sites.js`，使用 WGS84 近似位置。参照区域不能作为原宅地址，连线只用于讲解，不能据此定界、测绘或导航。地名资料链接见各案例。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL），地名检索参考 Mapcarta。卫星及航拍图由 [Esri World Imagery](https://www.arcgis.com/home/item.html?id=2a060171c43e44888911e0d89145fd0c) 在线提供，贡献方随视野显示，仓库不包含影像瓦片。底图按各自条款使用。Leaflet 1.9.4 和 Esri Leaflet 3.0.15 的许可证附在地图目录下。

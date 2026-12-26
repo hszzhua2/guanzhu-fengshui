@@ -61,7 +61,8 @@ function media(q){
 }
 function star(id){return `<button aria-label="${fav.has(id)?'取消收藏':'收藏'}" class="star ${fav.has(id)?'on':''}" data-star="${id}">${icon('heart',17)}</button>`}
 function card(q){
- return `<article class="card"><button data-open="${q.id}" class="cardBtn"><div class="art">${media(q)}<em>${esc(q.tag)}</em></div><div class="text"><h3>${esc(q.name)}</h3><p>${esc(q.desc)}</p>${icon('arrow',17)}</div></button>${star(q.id)}</article>`
+ const refMap={site:6,direction:13,river:4,bearing:9}[q.id],pin=matches8(q)||refMap;
+ return `<article class="card ${pin?'hasGeo':''}"><button data-open="${q.id}" class="cardBtn"><div class="art">${media(q)}<em>${esc(q.tag)}</em></div><div class="text"><h3>${esc(q.name)}</h3><p>${esc(q.desc)}</p>${icon('arrow',17)}</div></button>${star(q.id)}${pin?`<button class="mapCard" data-atlas="${refMap||q.id.slice(4)}">${refMap?'区位对照':'图上讲解'}</button>`:''}</article>`
 }
 const grid=(items,cl='')=>`<div class="grid ${cl}">${items.map(card).join('')}</div>`;
 const line=q=>`<article class="line"><button data-open="${q.id}"><span class="lsig">${icon(q.kind==='download'?'download':q.cat==='teach'?'book':q.cat==='cases'?'model':q.cat in desc?q.cat:'files')}</span><span><b>${esc(q.name)}</b><small>${esc(q.desc||q.tag)}</small></span>${icon(q.kind==='download'?'download':q.kind==='pdf'?'external':'right',16)}</button>${star(q.id)}</article>`;
@@ -72,7 +73,7 @@ const link=(t,k,route=false)=>`<button class="more" data-${route?'route':'open'}
 const tabs=arr=>`<div class="tabs">${arr.map((t,i)=>`<button data-filter="${esc(t)}" class="${filter===t||!filter&&!i?'active':''}">${t}</button>`).join('')}</div>`;
 const upload=`<button class="primary" data-go="upload">${icon('upload')}导入图纸</button>`;
 const sub=(k,s,button='')=>`<div class="sub"><div><h1>${nav[k]}</h1><p>${s}</p></div>${button}</div>`;
-function render(){
+function render(){geoClean();
  const k=current;$('overview').hidden=k!=='home';
  document.querySelectorAll('[data-route]').forEach(el=>el.classList.toggle('now',el.dataset.route===k));
  let h='';
@@ -93,7 +94,7 @@ function render(){
   h=sub(k,'两套千户图库，另有 42 张专项参考图样。可按户型浏览，或直接搜索样本编号。',upload)+grid(ids('cn intl'),'two')+heading('中国住宅分类')+grid(list(k,'户型筛选').filter(q=>q.id.startsWith('ct')).slice(0,4).map((q,i)=>({...q,pic:'cn',index:i})),'houseTypes')+lines(list(k,'户型筛选').slice(4));
  }else if(k==='cases'){
   const tags=['全部','住区规划','山水选址','聚落规划','街巷与住宅','城市空间'];
-  h=sub(k,'从山水格局、道路与住区到单栋住宅，按研究尺度选择案例。',link('打开三维案例馆','archive'))+tabs(tags);
+  h=sub(k,'从山水格局、道路与住区到单栋住宅，按研究尺度选择案例。',link('打开三维案例馆','archive'))+tabs(tags)+atlasMarkup();
   h+=grid(!filter||filter==='全部'?list(k).filter(q=>q.id!=='archive'):list(k,filter))
  }else if(k==='files'){
   const tags=['全部',...new Set(list(k).map(a=>a.tag))];
@@ -104,7 +105,7 @@ function render(){
   h=sub('saved','收藏保存在当前浏览器中。')+(a.length?lines(a):'<div class="empty">在课程、案例或资料旁点击爱心，即可保存到这里。</div>');
   if(recent.length)h+=heading('最近打开')+lines(recent.map(lookup).filter(Boolean))
  }
- page.innerHTML=h;
+ page.innerHTML=h;if(k==='cases')initAtlas();
  if(k==='plans')page.querySelectorAll('.houseTypes img').forEach((e,i)=>e.src='中国住宅专项库/plans/'+planIds.find(a=>a[1]===['2BR1WC','3BR1WC','3BR2WC','4BR2WC'][i])[0]+'/plan.jpg');
  document.title=nav[k]+' · 观筑建筑风水研习台';
 }
@@ -137,6 +138,9 @@ function openItem(id){
  route('view/'+id)
 }
 function showViewer(q){
+ $('toMap').hidden=!matches8(q)&&q.id!=='archive';$('toMap').onclick=()=>{
+ let num=+q.id.slice(4)||9;try{let hash=$('surface').firstChild.contentWindow.location.hash;num=Number(hash.split('-')[1])||num}catch{}
+ lastPage='cases';prior=0;changeCase(num)};
  closeDialogs();if(!opened){prior=window.scrollY;lastPage=current}
  opened=q;opened.unsaved=false;$('viewer').hidden=false;document.body.classList.add('reading');
  document.title=q.name+' · 观筑';$('crumb').textContent=nav[q.cat]+'　/　'+q.name;
@@ -150,6 +154,8 @@ function showViewer(q){
 function navigate(){
  let s=location.hash.slice(1)||'home';
  if(s.startsWith('view/')){let a=lookup(s.slice(5));if(a&&a.kind!=='download'&&a.kind!=='pdf'){showViewer(a);return}}
+ const geo=/^cases\/(\d+)$/.exec(s);
+ if(geo&&sites[geo[1]]){geoId=+geo[1];if(!geoChoices().some(q=>q.id==='case'+geoId))filter='';s='cases'}
  let back=!!opened;
  $('viewer').hidden=true;$('surface').replaceChildren();opened=null;carry=null;document.body.classList.remove('reading');
  let next=Object.hasOwn(nav,s)?s:'home';
@@ -171,7 +177,7 @@ function action(k){
  if(k==='back'){
   if(opened?.unsaved&&!confirm('当前工程有未保存的修改。确认离开工作台？'))return;
   if(opened)opened.unsaved=false;
-  location.replace('#'+(lastPage||'home'))
+  location.replace('#'+(lastPage==='cases'&&geoChoices().length?'cases/'+geoId:lastPage||'home'))
  }
  if(k==='search'){$('finder').showModal();$('query').value='';find();$('query').focus()}
  if(k==='close')closeDialogs()
@@ -183,7 +189,7 @@ document.addEventListener('click',e=>{
   store('stars',[...fav]);a.classList.toggle('on',fav.has(d.star));a.setAttribute('aria-label',fav.has(d.star)?'取消收藏':'收藏');
   if(current==='saved'&&!opened)render();note(fav.has(d.star)?'已添加到我的收藏':'已取消收藏')
  }else if(d.go)action(d.go);else if(d.route)route(d.route);else if(d.open)openItem(d.open);
- else if(d.filter){filter=d.filter;render();page.querySelector('.tabs .active')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+ else if(d.filter){filter=d.filter;if(current==='cases'){idx=0;history.replaceState(null,'','#cases')}render();page.querySelector('.tabs .active')?.scrollIntoView({block:'nearest',inline:'nearest'})}
 });
 document.addEventListener('pointerdown',e=>{
  const a=e.target.closest('button');if(!a||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
