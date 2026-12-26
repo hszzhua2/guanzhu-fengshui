@@ -160,6 +160,7 @@ function mountFusion(c,body){
   el.innerHTML=stats+`<div class="recordName"><button id="focus3" title="拉近查看建筑">${esc(surveyName(obj,n,structures.indexOf(obj)))} ${icon('external',13)}</button><a href="${url}" target="_blank" rel="noopener">${source} ↗</a></div>
   <div class="recordDims">外包矩形 ${m.wide.toFixed(1)} × ${m.deep.toFixed(1)} m　${rounded?'无明确长轴':'长轴 '+m.bearing.toFixed(1)+'°'}<br>
    ${H.known?'资料':'估算'}高度 ${Number(H.h.toFixed(2))} m　${H.url?`<a href="${H.url}" rel="noopener" target="_blank">${esc(H.basis)} ↗</a>`:esc(H.basis)}<br>${esc(obj.form)} · ${esc(obj.roofBasis)}${Number.isFinite(row.top)?`<br>基底 ${row.base} → 顶部 ${row.top} mPD`:''}</div>
+  ${obj.top<=obj.ground||Math.abs(obj.base-obj.ground)>5?datumNotice(obj):''}
   <button class="dwGo" data-pane="survey">查看此栋平面与校核依据 →</button>
   <details><summary>定位与方向说明</summary>中心 ${ll.map(v=>v.toFixed(6)).join(', ')}。外包矩形按建筑轮廓计算，长轴方位从真北顺时针量取，按 180° 折算。判断门向另需入口资料。<br>${esc(row.id)}<br>${heightNote}</details>`;
   $('focus3').onclick=()=>{body.scrollTop=0;st.buildings=true;$('buildToggle').setAttribute('aria-pressed',true);orbit.go(m.cx,m.cz,Math.max(95,m.wide*2.5,H.h*3.3))};

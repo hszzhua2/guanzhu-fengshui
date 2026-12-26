@@ -14,6 +14,12 @@ function surveyName(o,n,i){
 function surveyLinks(refs){
  return refs.filter(v=>v?.[1]&&/^https?:/.test(v[1])).map(([label,href])=>`<a target="_blank" rel="noopener" href="${esc(href)}">${esc(label)} ↗</a>`).join('')
 }
+function datumNotice(obj){
+ if(!Number.isFinite(obj?.row.base))return '';
+ const dz=obj.ground-obj.base;
+ const issue=obj.top<=obj.ground?'中心处地形高于或等于建筑顶部，可能遮住该体量。':dz>1?'基底在网格面下，部分墙面可能被遮挡。':dz< -5?'高差可能来自平台、架空层或两期数据差异。':'';
+ return `<div class="datumDiff">中心地形约 ${obj.ground.toFixed(1)} mPD，${Math.abs(dz)<.05?'与基底接近':(dz>0?'高于':'低于')+'基底 '+Math.abs(dz).toFixed(1)+' m'}。${issue}保留原始标高。</div>`
+}
 function mountSurvey(c,body){
  const {n,d,q}=c,s=SURVEY[n],geo=siteFrame(d);
  const rows=FOOTPRINTS[n].concat(EXTRA_FOOTPRINTS[n]||[]);
@@ -64,7 +70,7 @@ function mountSurvey(c,body){
   ${record.facing?`<br>资料朝向　${esc(record.facing)}`:''}
   ${record.height&&record.height!==H.h?`<br>另一资料口径 ${record.height} m${record.levels?' · '+record.levels+' 层':''}`:''}
   ${adjustment?'<br>'+esc(adjustment):''}${record.dimensionsNote?'<br>'+esc(record.dimensionsNote):''}${record.heightNote?'<br>'+esc(record.heightNote):''}</p>
-  <div class="dwRefs">${surveyLinks(links)}</div>`;
+  ${datumNotice(obj)}<div class="dwRefs">${surveyLinks(links)}</div>`;
   const extent=detail?obj.ring:all.flatMap(o=>o.ring);
   const xs=extent.map(a=>a[0]),zs=extent.map(a=>a[1]);
   const bounds=v=>[Math.min(...v),Math.max(...v)];

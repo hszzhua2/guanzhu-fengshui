@@ -353,6 +353,13 @@ window.MEASURED = {
     "source": "福建土楼世遗申报书 · 第 33 页",
     "url": "https://whc.unesco.org/uploads/nominations/1113.pdf#page=38"
   },
+    "way/419150250": {
+      "levels": 1,
+      "roof": "courtyard",
+      "dimensionsNote": "集庆楼内环为一层。屋面沿开口的内环简化，具体屋脊未测。",
+      "source": "福建土楼世遗申报书 · 集庆楼内环",
+      "url": "https://whc.unesco.org/uploads/nominations/1113.pdf#page=37"
+    },
   "way/658987937": {
     "bays": 3,
     "halls": 2,

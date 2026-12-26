@@ -20,7 +20,7 @@
 
 [20 个规划案例](https://hszzhua2.github.io/guanzhu-fengshui/#cases) · [逐案校核与资料](研习台/map/FUSION.md) · [校核清单 CSV](研习台/map/校核清单.csv)
 
-20 个区域共 7,528 个建筑面，含香港地政总署 5,849 个面。5,175 个采用官方基顶高差、文献或地图高度资料，49 个按楼层推算，468 个采用遥感模型估高，另有 1,836 个按类型或比例示意。
+20 个区域共 7,528 个建筑面，含香港地政总署 5,849 个面。5,175 个采用官方基顶高差、文献或地图高度资料，50 个按楼层推算，468 个采用遥感模型估高，另有 1,835 个按类型或比例示意。
 
 - [海怡半岛](https://hszzhua2.github.io/guanzhu-fengshui/#view/site)、[彩虹邨](https://hszzhua2.github.io/guanzhu-fengshui/#view/direction)、[沙田第一城](https://hszzhua2.github.io/guanzhu-fengshui/#view/river)、[太古城](https://hszzhua2.github.io/guanzhu-fengshui/#view/bearing) 各自具备真实区位、测绘图档、五个观察点和卫星合成影像。
 - [太和殿测绘校核](https://hszzhua2.github.io/guanzhu-fengshui/#view/case13/survey) 可从总图选楼，查看平面与尺度，或定位至同一三维场景。共 100 个观察点。泉州迎巷宅墙、北京四合院、墨尔本排屋、赤滩许宅仅为街区或聚落参照。资料只供研习，缺少逐栋实测的几何和构造仍为示意。
