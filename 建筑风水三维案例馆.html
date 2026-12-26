@@ -87,7 +87,7 @@ aside{order:3;border:none}.body{padding:20px;overflow:visible}
 <div id="app">
 <header>
 <div class="brand"><div class="mark"><svg width="31" height="31" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13Q11 14 18 6Q25 14 32 13L28 17H8ZM11 17V24M25 17V24M15 24V20H21V24M7 24H29M5 28H31"/><circle cx="18" cy="4" r="1" fill="currentColor"/></svg></div><strong>建筑风水 · 三维案例馆</strong><small>选址与外部环境</small></div>
-<nav><button class="icon" id="help" title="操作说明" aria-label="操作说明" data-i="help"></button><button class="btn" id="catalog" title="全部案例" aria-label="全部案例" data-i="grid"><span>全部案例</span></button><button class="btn solid" id="download" title="导出当前模型 GLB" aria-label="导出当前模型 GLB" data-i="download"><span>导出模型</span></button></nav>
+<nav><a id="geoLink" hidden style="font-size:13px;text-decoration:none;color:inherit;white-space:nowrap" href="index.html#cases">实景地图</a><button class="icon" id="help" title="操作说明" aria-label="操作说明" data-i="help"></button><button class="btn" id="catalog" title="全部案例" aria-label="全部案例" data-i="grid"><span>全部案例</span></button><button class="btn solid" id="download" title="导出当前模型 GLB" aria-label="导出当前模型 GLB" data-i="download"><span>导出模型</span></button></nav>
 </header>
 <main>
 <div id="stage">
@@ -1462,6 +1462,8 @@ function setScene(id,first=false){
  $$('[data-scene]').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.scene===id)));
  $('.body').scrollTop=0; scrollActive(first);details();request();if(!first&&matchMedia('(max-width:820px)').matches)window.scrollTo(0,0);
  try{history.replaceState(null,'','#scene-'+active)}catch{}
+ if(parent!==window)parent.postMessage({type:'gallery-scene',scene:active},'*');
+ else{const link=by('geoLink');link.href='index.html#view/case'+active;link.hidden=false}
 }
 function details(){
  let chosen=labels[idSelected],d=items[active-1];

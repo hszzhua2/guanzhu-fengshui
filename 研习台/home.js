@@ -21,7 +21,7 @@ const icon=(k,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 2
 document.querySelectorAll('[data-ico]').forEach(a=>a.outerHTML=icon(a.dataset.ico));
 if(!/Mac/.test(navigator.platform))document.querySelector('kbd').textContent='Ctrl K';
 const nav={home:'首页',teach:'实景教学',analysis:'识图分析',plans:'户型图库',cases:'规划案例',files:'模型资料',saved:'我的收藏'};
-const desc={teach:'5 篇 · 27 节交互课程',analysis:'图纸识别与三维重建',plans:'中外住宅 · 2,000 套',cases:'16 个三维实景案例',files:'原典、模型与实测报告'};
+const desc={teach:'5 篇 · 27 节交互课程',analysis:'图纸识别与三维重建',plans:'中外住宅 · 2,000 套',cases:'20 个案例 · 实景与地形',files:'原典、模型与实测报告'};
 const data=new Map(records.map(q=>[q.id,q])),lookup=k=>data.get(k),list=(cat,tag)=>records.filter(q=>q.cat===cat&&(!tag||q.tag===tag));
 const esc=s=>String(s??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
 const readStore=(k,d)=>{try{return JSON.parse(localStorage.getItem('gz8'+k))||d}catch{return d}};
@@ -61,8 +61,8 @@ function media(q){
 }
 function star(id){return `<button aria-label="${fav.has(id)?'取消收藏':'收藏'}" class="star ${fav.has(id)?'on':''}" data-star="${id}">${icon('heart',17)}</button>`}
 function card(q){
- const refMap={site:6,direction:13,river:4,bearing:9}[q.id],pin=matches8(q)||refMap;
- return `<article class="card ${pin?'hasGeo':''}"><button data-open="${q.id}" class="cardBtn"><div class="art">${media(q)}<em>${esc(q.tag)}</em></div><div class="text"><h3>${esc(q.name)}</h3><p>${esc(q.desc)}</p>${icon('arrow',17)}</div></button>${star(q.id)}${pin?`<button class="mapCard" data-atlas="${refMap||q.id.slice(4)}">${refMap?'区位对照':'图上讲解'}</button>`:''}</article>`
+ const pin=matches8(q)||refs8[q.id];
+ return `<article class="card ${pin?'hasGeo':''}"><button data-open="${q.id}" class="cardBtn"><div class="art">${media(q)}<em>${esc(q.tag)}</em></div><div class="text"><h3>${esc(q.name)}</h3><p>${esc(q.desc)}</p>${icon('arrow',17)}</div></button>${star(q.id)}${pin?`<button class="mapCard" data-terrain="${q.id}">三维地形</button>`:''}</article>`
 }
 const grid=(items,cl='')=>`<div class="grid ${cl}">${items.map(card).join('')}</div>`;
 const line=q=>`<article class="line"><button data-open="${q.id}"><span class="lsig">${icon(q.kind==='download'?'download':q.cat==='teach'?'book':q.cat==='cases'?'model':q.cat in desc?q.cat:'files')}</span><span><b>${esc(q.name)}</b><small>${esc(q.desc||q.tag)}</small></span>${icon(q.kind==='download'?'download':q.kind==='pdf'?'external':'right',16)}</button>${star(q.id)}</article>`;
@@ -94,7 +94,7 @@ function render(){geoClean();
   h=sub(k,'两套千户图库，另有 42 张专项参考图样。可按户型浏览，或直接搜索样本编号。',upload)+grid(ids('cn intl'),'two')+heading('中国住宅分类')+grid(list(k,'户型筛选').filter(q=>q.id.startsWith('ct')).slice(0,4).map((q,i)=>({...q,pic:'cn',index:i})),'houseTypes')+lines(list(k,'户型筛选').slice(4));
  }else if(k==='cases'){
   const tags=['全部','住区规划','山水选址','聚落规划','街巷与住宅','城市空间'];
-  h=sub(k,'从山水格局、道路与住区到单栋住宅，按研究尺度选择案例。',link('打开三维案例馆','archive'))+tabs(tags)+atlasMarkup();
+  h=sub(k,'打开案例看卫星影像和标注，切换三维地形读剖面，再对照建筑模型。',link('打开三维案例馆','archive'))+tabs(tags)+atlasMarkup();
   h+=grid(!filter||filter==='全部'?list(k).filter(q=>q.id!=='archive'):list(k,filter))
  }else if(k==='files'){
   const tags=['全部',...new Set(list(k).map(a=>a.tag))];
@@ -137,25 +137,41 @@ function openItem(id){
  }
  route('view/'+id)
 }
-function showViewer(q){
- $('toMap').hidden=!matches8(q)&&q.id!=='archive';$('toMap').onclick=()=>{
- let num=+q.id.slice(4)||9;try{let hash=$('surface').firstChild.contentWindow.location.hash;num=Number(hash.split('-')[1])||num}catch{}
- lastPage='cases';prior=0;changeCase(num)};
- closeDialogs();if(!opened){prior=window.scrollY;lastPage=current}
+function showViewer(q,pane='map'){
+ const detail=q.cat==='cases'&&q.id!=='archive',changed=opened?.id!==q.id;
+ closeDialogs();geoClean();releaseDetail();
+ if(!opened){prior=window.scrollY;lastPage=detail&&!page.childElementCount?'cases':current}
+ page.querySelector('.atlas')?.remove();
  opened=q;opened.unsaved=false;$('viewer').hidden=false;document.body.classList.add('reading');
  document.title=q.name+' · 观筑';$('crumb').textContent=nav[q.cat]+'　/　'+q.name;
  $('viewerSave').innerHTML=icon('heart');$('viewerSave').dataset.star=q.id;
  $('viewerSave').classList.toggle('on',fav.has(q.id));$('newtab').href=q.path;
- $('loading').hidden=false;const el=document.createElement('iframe');el.setAttribute('title',q.name);el.allow='fullscreen';el.onload=()=>{$('loading').hidden=true};
- el.src=carry?lookup('desk').path+'#receive8':q.path;
- $('surface').replaceChildren(el);
+ casePane='';
+ if(detail)mountCaseDetail(q,pane,changed);
+ else{
+  $('loading').hidden=false;const el=document.createElement('iframe');el.setAttribute('title',q.name);el.allow='fullscreen';el.onload=()=>{$('loading').hidden=true};
+  el.src=carry?lookup('desk').path+'#receive8':q.path;
+  $('surface').replaceChildren(el)
+ }
  recent=[q.id,...recent.filter(i=>i!==q.id)].slice(0,12);store('recent',recent)
 }
 function navigate(){
  let s=location.hash.slice(1)||'home';
- if(s.startsWith('view/')){let a=lookup(s.slice(5));if(a&&a.kind!=='download'&&a.kind!=='pdf'){showViewer(a);return}}
- const geo=/^cases\/(\d+)$/.exec(s);
- if(geo&&sites[geo[1]]){geoId=+geo[1];if(!geoChoices().some(q=>q.id==='case'+geoId))filter='';s='cases'}
+ if(s.startsWith('view/')){
+  const [,key,sub]=s.split('/');
+  let a=lookup(key==='archive'?'case9':key);
+  if(a&&a.kind!=='download'&&a.kind!=='pdf'){
+   const pane=key==='archive'?'model':sub==='terrain'||sub==='model'?sub:'map';
+   if(key==='archive')history.replaceState(null,'','#view/case9/model');
+   showViewer(a,pane);return
+  }
+ }
+ geoClean();releaseDetail();casePane='';
+ const geo=/^cases\/(\d+|site|direction|river|bearing)$/.exec(s);
+ if(geo&&caseRecord(geo[1])){
+  const record=caseRecord(geo[1]);if(geoId!==caseKey(record))idx=0;
+  geoId=caseKey(record);if(!geoChoices().includes(record))filter='';s='cases'
+ }
  let back=!!opened;
  $('viewer').hidden=true;$('surface').replaceChildren();opened=null;carry=null;document.body.classList.remove('reading');
  let next=Object.hasOwn(nav,s)?s:'home';
@@ -164,7 +180,14 @@ function navigate(){
 }
 function accept(f){if(!f)return;carry=f;route('view/desk')}
 window.addEventListener('message',e=>{
- if(e.source!==$('surface').firstChild?.contentWindow)return;
+ const frame=$('surface').querySelector('iframe');
+ if(!frame||e.source!==frame.contentWindow)return;
+ if(e.data?.type==='gallery-scene'&&casePane==='model'&&matches8(opened)){
+  const id=e.data.scene;if(!Number.isInteger(id)||!sites[id]||id===geoId)return;
+  geoId=id;const next=caseRecord(id);opened=next;idx=terrainNotes[id].point-1;sectionAngle=terrainNotes[id].bearing;
+  history.replaceState(null,'','#view/'+next.id+'/model');frame.title=next.name;updateCaseHeader(next,'model');
+  recent=[next.id,...recent.filter(i=>i!==next.id)].slice(0,12);store('recent',recent)
+ }
  if(e.data?.type==='ready-plan-8'&&carry){e.source.postMessage({type:'local-plan-8',file:carry},'*');carry=null}
  if(e.data?.type==='dirty8'&&opened)opened.unsaved=!!e.data.dirty
 });
