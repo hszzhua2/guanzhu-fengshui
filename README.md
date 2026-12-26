@@ -18,18 +18,18 @@
 
 ## 规划案例与三维实景
 
-[从宏村月沼进入](https://hszzhua2.github.io/guanzhu-fengshui/#view/case5)。[20 个规划案例](https://hszzhua2.github.io/guanzhu-fengshui/#cases) 默认打开同一坐标系中的卫星影像、三维地形、建筑轮廓生成的体量和五类教学标注。拖动旋转、滚轮或双指缩放、右键平移。进入「五点全览」看各观察点的相对位置，点「全域」看山水背景。选取龙、穴、砂、水、明堂之一可读原典短引和现场解读，按「查看剖面」检查该点所在的地形。
+[20 个规划案例](https://hszzhua2.github.io/guanzhu-fengshui/#cases) · [逐案校核与资料](研习台/map/FUSION.md) · [校核清单 CSV](研习台/map/校核清单.csv)
 
-- [初溪土楼](https://hszzhua2.github.io/guanzhu-fengshui/#view/case3) 可比较山谷与圆楼内院。[紫禁城与景山](https://hszzhua2.github.io/guanzhu-fengshui/#view/case13) 可用「测轴」选取两点，查看水平距离和真北顺时针方位。[香港中环](https://hszzhua2.github.io/guanzhu-fengshui/#view/case16) 可切换「仅显示有高度资料的建筑」。
-- [实景地图](https://hszzhua2.github.io/guanzhu-fengshui/#view/case5/map) 仍可切换街道图和卫星影像，点「显示剖面线」看断面方向，用「写注」保存本机记录。[地形剖面](https://hszzhua2.github.io/guanzhu-fengshui/#view/case5/terrain) 可调方位、倍率。原有[建筑示意](https://hszzhua2.github.io/guanzhu-fengshui/#view/case5/model) 保留独立教学比例，未将其虚构底板套到真实街区。
-- 16 个区域包含 2,226 个建筑轮廓和 80 个教学观察点。选取建筑可查看地面位置、外包矩形、长轴方向和高度来源。二维平面按 WGS84 局部米制投影，模型竖向保持 1 倍。133 个轮廓采用高度标注或资料值，216 个用楼层数乘 3.2 米估算，其余 1,877 个用类型高度示意。地形高程与建筑基底可能受屋顶、林冠和近岸误差影响。详见[叠合方法与核对边界](研习台/map/FUSION.md)。
-- 泉州迎巷宅墙、北京四合院、墨尔本排屋和赤滩许宅使用街区或聚落参照。四个假设住区分别借用唐模、北京中轴、荔枝窝、北京旧城作区位参照，原有的总图、坐向及视野推演仍可在「方案推演」打开。教学标注不用于认定原址、历史营建动机、吉凶或工程测量。
-- [16 个带影像、建筑和标注的场景 GLB](观筑-16个三维实景叠合模型.zip) 与 [16 份地形 GLB](规划案例-16份原比例地形GLB.zip) 也收录在「模型资料」。单个场景可在三维页直接导出。X 向东、Y 为高程、Z 向南，单位为米。锚点名称见模型节点，介绍及文献见节点 extras。模型导出只使用随应用提供的开放历史卫星合成图。
+20 个区域共 7,528 个建筑面，含香港地政总署 5,849 个面。5,175 个采用官方基顶高差、文献或地图高度资料，49 个按楼层推算，468 个采用遥感模型估高，另有 1,836 个按类型或比例示意。
+
+- [海怡半岛](https://hszzhua2.github.io/guanzhu-fengshui/#view/site)、[彩虹邨](https://hszzhua2.github.io/guanzhu-fengshui/#view/direction)、[沙田第一城](https://hszzhua2.github.io/guanzhu-fengshui/#view/river)、[太古城](https://hszzhua2.github.io/guanzhu-fengshui/#view/bearing) 各自具备真实区位、测绘图档、五个观察点和卫星合成影像。
+- [太和殿测绘校核](https://hszzhua2.github.io/guanzhu-fengshui/#view/case13/survey) 可从总图选楼，查看平面与尺度，或定位至同一三维场景。共 100 个观察点。泉州迎巷宅墙、北京四合院、墨尔本排屋、赤滩许宅仅为街区或聚落参照。资料只供研习，缺少逐栋实测的几何和构造仍为示意。
+- [20 个三维叠合场景 GLB](观筑-20个三维实景叠合模型.zip) · [20 份原比例地形 GLB](规划案例-20份原比例地形GLB.zip)。单个场景也可在三维页直接导出。
 
 ## 地图、建筑及原典来源
 
-- [地形](研习台/map/DEM.md) 来自 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，数据源为 USGS SRTM 和 GMTED2010。约 29–38 米的源像素间距并不代表高程精度。
-- [建筑轮廓](研习台/map/FOOTPRINTS.md) 存储为两份独立数据库。© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 按 ODbL 1.0 许可。[Qian Shi 等，东亚建筑数据，2023](https://doi.org/10.5281/zenodo.8174931) 按 CC BY 4.0 许可。已按案例范围取样、投影、简化并生成体量。
+- [香港 5 米地形、建筑高程和安徽遥感估算](研习台/map/DTM.md) · © 香港特别行政区政府 地政总署 / DATA.GOV.HK。林安泰古厝周边采用[台湾 20 米 DTM](研习台/map/DEM.md)。其余区域的[地形](研习台/map/DEM.md) 来自 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，数据源为 USGS SRTM 和 GMTED2010。约 29–38 米的源像素间距并不代表高程精度。
+- 香港以外[建筑轮廓](研习台/map/FOOTPRINTS.md) 存储为两份独立数据库。© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 按 ODbL 1.0 许可。[Qian Shi 等，东亚建筑数据，2023](https://doi.org/10.5281/zenodo.8174931) 按 CC BY 4.0 许可。已按案例范围取样、投影、简化并生成体量。
 - [历史卫星合成图](研习台/map/imagery/README.md) 采用 EOxCloudless [https://cloudless.eox.at](https://cloudless.eox.at) by [EOX IT Services GmbH](https://eox.at) (Contains modified Copernicus Sentinel data 2016 & 2017)。按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名，裁切并映射到各自地形上。地图、建筑和地形可能来自不同年份。
 - 在线影像通过 Esri Leaflet 显示 [Esri World Imagery](https://www.arcgis.com/home/item.html?id=2a060171c43e44888911e0d89145fd0c)，图上显示贡献方，仓库和导出包不含该服务的瓦片。街道图 © OpenStreetMap contributors。外部图层及文献需联网并受各自使用条款约束。Leaflet 1.9.4 与 Esri Leaflet 3.0.15 许可证见地图目录。原地名资料参考 Mapcarta 等，各例链接见实景地图。
 - [五要素教学文本](研习台/map/fusion-notes.js) 引用[《重刊人子须知》卷一](https://www.shidianguji.com/book/NA06404/chapter/1m44wp9s7s8c3)、[〈砂法总论〉](https://www.shidianguji.com/book/NA06404/chapter/1m44wqyy0uoll)、[〈论明堂〉](https://www.shidianguji.com/zh/book/NA06404/chapter/1m44wrx9xz022)及[《葬书》四库全书本](https://zh.wikisource.org/zh-hant/葬書_%28四庫全書本%29)。现代建筑的观察任务属于作者解读。

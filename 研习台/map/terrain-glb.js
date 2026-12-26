@@ -27,13 +27,13 @@
     const colors = new Uint8Array(count * 4);
     const Index = count <= 65535 ? Uint16Array : Uint32Array;
     const indices = new Index((h - 1) * (w - 1) * 6);
-    const half = size / 2;
+    const {width,depth}=siteFrame(d);
     let low = Infinity, high = -Infinity;
     for (let i = 0; i < count; ++i) {
       const offset = i * 3;
-      positions[offset]     = size * (i % w) / (w - 1) - half;
+      positions[offset]     = width * ((i % w) / (w - 1) - .5);
       positions[offset + 1] = z[i];
-      positions[offset + 2] = size * Math.floor(i / w) / (h - 1) - half;
+      positions[offset + 2] = depth * (Math.floor(i / w) / (h - 1) - .5);
       low = Math.min(low, positions[offset + 1]);
       high = Math.max(high, positions[offset + 1]);
     }
@@ -85,19 +85,19 @@
       normals[i + 2] /= length;
     }
 
-    const attribution = 'Mapzen Terrain Tiles · SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.';
+    const attribution = d.attribution || 'Mapzen Terrain Tiles · SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.';
     const extras = {
       crs: 'WGS84 (EPSG:4326) horizontal bounds in degrees',
       bounds: { west, south, east, north },
       origin: { longitude: (west + east) / 2, latitude: (south + north) / 2, elevation: 0 },
       axes: { x: 'east', y: 'source elevation', z: 'south' },
       units: 'metres', verticalExaggeration: 1,
-      surface: 'Open DEM grid, local square approximation, rows ordered north to south',
-      widthMetres: size, depthMetres: size,
+      surface: 'Open DEM grid, local WGS84 tangent plane, rows ordered north to south',
+      widthMetres: width, depthMetres: depth,
       columns: w, rows: h, minElevationMetres: low, maxElevationMetres: high,
       sourcePixelSpacingMetres: d.resolution,
       sourceTiles: d.tiles, attribution,
-      documentation: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
+      verticalDatum: d.datum, license: d.license, archive: d.archive, archiveLicense: d.archiveLicense, documentation: d.url || 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
       note: '用于区域地貌研习。色阶按本区域高程范围归一化。建筑、植被及岸线附近的数值可能存在偏差。'
     };
     const arrays = [positions, normals, colors, indices];

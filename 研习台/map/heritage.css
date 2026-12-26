@@ -1,0 +1,67 @@
+/* 胭脂、松绿、秋香和月白 */
+:root{--ink:#243f3a;--green:#2b5d51;--light:#e4eee6;--fog:#65746d;--line:#deded1;--white:#fffdf7;--paper:#f7f5ee;--red:#994f46;--redlight:#f4e6dd;--brass:#a07940}
+body{background-color:var(--paper);background-image:radial-gradient(ellipse at 95% 0,#eee3d574,transparent 40%)}
+.bar{background:#fffcf6;border-color:#ded9ca}
+nav button.now,nav button:hover,.more,.above,.brand:hover,.mine.now{color:var(--red)}
+nav button::after,.above:before{background:var(--red)}
+nav button.now::before{content:"";width:6px;height:6px;transform:rotate(45deg);position:absolute;bottom:8px;background:var(--red)}
+.hero{background:linear-gradient(110deg,#f5eddf 2%,#f9f5e8 34%,#e0ece5 76%,#cedfd9);border:1px solid #ded8c8;box-shadow:0 6px 18px #4e3b2210}
+.hero:before{content:"";pointer-events:none;position:absolute;inset:0;background:url("clouds.svg") no-repeat 94% 6% / min(38%,470px) auto}
+.copy h1,.sub h1,.sectiontitle h2,.fusionInfo h2,.demInfo h2,.geonote h2,.drawHead h2,.surveyInfo h3{font-family:var(--serif);font-weight:800;letter-spacing:.04em}
+.copy h1{color:#203f37}
+.above span{color:var(--brass)}
+.sectiontitle h2:before,.sub h1:before{display:inline-block;content:"";height:.82em;width:5px;background:var(--red);margin:0 .45em 0 0;border-radius:1px;box-shadow:3px 0 #cbae77}
+.primary,.sub .primary,.caseTabs button[aria-pressed=true],.tabs button.active,.geobottom .primary,.sceneHUD button[aria-pressed=true]{color:#fffbf4;background:var(--red);box-shadow:0 3px 9px #82372b18}
+.primary:hover,.tabs button.active:hover,.caseTabs button[aria-pressed=true]:hover,.sceneHUD button[aria-pressed=true]:hover{color:#fffdf9;background:#803e36}
+.outline{background:#fffcf1a1;border-color:#a3b7a7}
+#shortcuts button:nth-child(1) .sig,.line:nth-child(5n+1) .lsig{color:#964b40;background:#f3e3d8}
+#shortcuts button:nth-child(2) .sig,.line:nth-child(5n+2) .lsig{color:#366675;background:#e1ecee}
+#shortcuts button:nth-child(3) .sig,.line:nth-child(5n+3) .lsig{color:#8a642a;background:#f3e9d4}
+#shortcuts button:nth-child(4) .sig,.line:nth-child(5n+4) .lsig{color:#346552;background:#e3eee5}
+#shortcuts button:nth-child(5) .sig,.line:nth-child(5n) .lsig{color:#746078;background:#eee7ee}
+.card:nth-child(4n+1) .art{background:linear-gradient(145deg,#f6eee4,#efe1d4)}
+.card:nth-child(4n+2) .art{background:linear-gradient(145deg,#ecf1ec,#d7e5e3)}
+.card:nth-child(4n+3) .art{background:linear-gradient(145deg,#f7f3e4,#eee4ce)}
+.art img[src*="-view.jpg"]{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.art em{background:#fffaf0f5;color:#793e36;font-weight:500}
+.card:hover,.line:hover,#shortcuts button:hover{border-color:#c3a386;box-shadow:0 7px 24px #62493814}
+button:active:not(.worldPin):not(.cardBtn){scale:.965}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .2s,color .2s,box-shadow .2s,scale .15s}#lecture3>*:first-child,#dwRecord,.drawHead h2{animation:inkIn .25s ease-out}@keyframes inkIn{from{opacity:.3;translate:0 3px}to{opacity:1;translate:0 0}}}
+.viewerBar{background:linear-gradient(100deg,#263e38,#325b50 60%,#314b45);border-bottom:2px solid #c0a06a}
+#caseNav,.demInfo,.fusionInfo,.geonote{background:var(--white)}
+#caseBody .geoTop,.geoTop span:first-child{color:var(--red)}
+.fusionInfo blockquote,#lecture3 blockquote{border-left:3px solid var(--brass);background:linear-gradient(115deg,#f5edde,#f9f4e9)}
+.verify3{display:flex;gap:7px;justify-content:flex-start;width:100%;padding:9px 11px;font-size:12px;background:#f4e8dd;color:#82463c;border:1px solid #ead6c6;margin:12px 0;border-radius:8px}
+.verify3 span{font-weight:700;font-size:14px;margin-right:auto}.verify3:hover{background:#edd9c9}
+.dwGo,.dwOld{font-size:13px;color:var(--red);margin:9px 0 2px}
+.folio{background:#eee9dd;display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,32vw,500px);height:100%;min-height:0}
+.drawing{margin:clamp(10px,2vw,36px);border:1px solid #c5bba2;outline:1px solid #d5c9ae;outline-offset:-6px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background-color:#fcf9ef;background-image:linear-gradient(#9585690e 1px,transparent 1px),linear-gradient(90deg,#9585690e 1px, transparent 1px);background-size:28px 28px;padding:clamp(18px,2vw,32px);min-height:0;min-width:0}
+.drawHead,.drawFoot,.dwTools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drawHead span,.drawFoot{font-size:13px;color:#7d6449}
+.drawHead h2{font-size:clamp(18px,1.65vw,30px);margin-top:6px;overflow-wrap:anywhere}
+.drawHead .dwTools{gap:0;flex-shrink:0}
+.dwTools button{border:1px solid #cabca8;padding:9px 14px;font-size:14px}
+.dwTools button:hover{color:var(--red);background:var(--redlight)}
+.dwTools button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#dwSheet{width:100%;height:100%;min-height:0;fill:#814138;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.dwChosen{fill:#aa594bee;stroke:#743b32;stroke-width:1.5px}
+.dwNear{fill:#b5c9be;stroke:#547768;stroke-width:.65;cursor:pointer}.dwNear:hover{fill:#d8ad66}
+.surveyInfo{background:var(--white);padding:24px;overflow:auto;border-left:1px solid var(--line);line-height:1.75;font-size:14px}
+.surveyInfo label{display:block;color:var(--fog);font-size:13px;margin:18px 0}
+.surveyInfo select{display:block;width:100%;font:inherit;color:var(--ink);font-weight:600;font-size:15px;border-radius:7px;background:#f6f4ed;border:1px solid var(--line);padding:10px 9px;margin-top:6px;text-overflow:ellipsis}
+.dwMetrics{display:grid;grid-template-columns:1fr 1fr;background:#f1eee4;border-block:1px solid #ded2bc;padding:14px;gap:11px 8px}
+.dwMetrics small,.dwMetrics b{display:block}
+.dwMetrics small{color:var(--fog)}.dwMetrics b{font-size:16px}
+.surveyInfo p{margin:12px 0;color:#415950;line-height:1.8;font-size:14px}
+.dwRefs{display:flex;flex-direction:column;gap:5px;align-items:start;overflow-wrap:anywhere}
+.surveyInfo a{color:#855044;font-size:13px;text-decoration:underline;text-decoration-color:#cdb09b;text-underline-offset:3px}
+.surveyInfo .dwTools{margin:20px 0 25px;justify-content:flex-start}
+.surveyInfo .dwTools button{border-radius:8px;min-height:40px}
+.surveyInfo h3{font-size:19px;line-height:1.5;padding-top:16px;border-top:1px solid var(--line)}
+.surveyInfo details{margin:18px 0 0;font-size:13px}.surveyInfo summary{cursor:pointer;color:var(--green)}
+@media(max-width:850px){
+.folio{display:block;height:auto}.drawing{height:clamp(350px,72vw,530px);margin:0;border:0;outline-offset:-8px}
+.surveyInfo{overflow:visible;padding:20px;border:0}.drawFoot,.drawHead span{font-size:11px}.drawFoot span+span{white-space:nowrap}.drawHead button{font-size:12px;padding:7px 10px}
+}
+@media(max-width:600px){.hero:before{background-size:65%;background-position:95% 59%}.sectiontitle h2:before{width:4px;margin-right:8px}.dwMetrics b{font-size:15px}.drawHead h2{font-size:16px}.drawFoot{font-size:10px}.drawFoot span:first-child{max-width:56%}.surveyInfo .dwTools button{font-size:13px}.surveyInfo .dwTools{gap:8px}}
+.surveyInfo .csvLink{display:inline-block;margin-top:14px;color:var(--green);text-decoration:none;font-weight:600}

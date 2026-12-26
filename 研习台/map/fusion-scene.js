@@ -13,10 +13,14 @@ function sceneRenderer(T,canvas,geom,geo){
  const edge=add(geom.wall,new T.MeshLambertMaterial({side:double,color:'#355046'}));
  const block=add(geom.buildings,new T.MeshLambertMaterial({side:double,vertexColors:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
  const edges=add(geom.outlines,new T.LineBasicMaterial({color:'#233e39',transparent:true,opacity:.57}),true);
- const active=add(new T.BufferGeometry(),new T.MeshLambertMaterial({color:'#f89e45',side:double,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+ const active=add(new T.BufferGeometry(),new T.MeshLambertMaterial({color:'#ce6451',transparent:true,opacity:.37,depthWrite:false,side:double,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
  active.geometry.setAttribute('position',geom.buildings.attributes.position);
  active.geometry.setAttribute('normal',geom.buildings.attributes.normal);
- const layerGeo=geom.terrain.clone(),layer=add(layerGeo,new T.MeshLambertMaterial({transparent:false,side:double,alphaTest:.85,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+ const layerGeo=new T.BufferGeometry();
+ layerGeo.setIndex(geom.terrain.index);
+ for(const k of ['normal','position'])layerGeo.setAttribute(k,geom.terrain.attributes[k]);
+ layerGeo.setAttribute('uv',geom.terrain.attributes.uv.clone());
+ const layer=add(layerGeo,new T.MeshLambertMaterial({transparent:false,side:double,alphaTest:.85,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
  const sun=new T.DirectionalLight(0xfff6e6,2.0);
  sun.position.set(-.52,.85,.38);scene.add(sun);
  let shadows='';
@@ -83,7 +87,7 @@ function sceneRenderer(T,canvas,geom,geo){
 }
 function geoOrbit(T,canvas,geo,geom,c,render){
  const cam=new T.OrthographicCamera(-1,1,1,-1,1,38000),rad=Math.PI/180;
- const dimensions=[0,890,1100,550,515,630,735,310,540,445,440,380,710,680,840,650,690];
+ const dimensions=[0,890,1100,550,515,630,735,310,540,445,440,380,710,680,840,650,690,890,870,990,940];
  const initial=geo.world(FUSION_TEXT.sites[c.n].穴.at);
  const state={known:false,x:initial[0],z:initial[2],az:-18,tilt:44,span:dimensions[c.n],satellite:true,buildings:true,labels:true,live:navigator.onLine};
  const limit=Math.max(geo.width,geo.depth)*2.6;

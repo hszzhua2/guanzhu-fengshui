@@ -15,8 +15,9 @@ function reliefGrid(d){
    return Math.min(limit(x,sign*dx),limit(s,sign*ds))
   }
   const before=edge(-1),length=before+edge(1);
-  const points=Array.from({length:201},(_,i)=>{
-   const t=length*i/200-before,X=x+t*dx,S=s+t*ds;
+  const intervals=Math.max(200,Math.ceil(length/d.resolution));
+  const points=Array.from({length:intervals+1},(_,i)=>{
+   const t=length*i/intervals-before,X=x+t*dx,S=s+t*ds;
    return [X,S,sample(X,S)]
   });
   return {points,before,length,origin:[x,s,sample(x,s)]}
@@ -43,6 +44,7 @@ function topographyImage(d){
  ctx.putImageData(img,0,0);return canvas.toDataURL()
 }
 function reliefView(canvas,grid,mini=false){
+ grid=overviewGrid(grid,mini?95:175);
  const {d}=grid,{w,h,z,min,max,size}=d,span=Math.max(1,max-min),half=size*.5;
  const ctx=canvas.getContext('2d'),count=w*h,dx=size/(w-1),ds=size/(h-1);
  const ledge=-size*.047;

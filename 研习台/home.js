@@ -33,7 +33,7 @@ $('nav').innerHTML=Object.entries(nav).slice(0,6).map(([k,n])=>`<button data-rou
 $('shortcuts').innerHTML=Object.entries(desc).map(([k,d])=>`<button data-route="${k}"><span class="sig ${k}">${icon(k,25)}</span><span><b>${nav[k]}</b><small>${d}</small></span>${icon('right',15)}</button>`).join('');
 function terrain(){
  let seed=381,rand=()=>((seed=seed*16807%2147483647)/2147483647);
- let s='<svg viewBox="0 0 1400 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hill" x2="0" y2="100%"><stop stop-color="#518372" stop-opacity=".44"/><stop offset="1" stop-color="#a7c8b0" stop-opacity=".08"/></linearGradient></defs><circle cx="713" cy="95" r="44" fill="#dd8c67" opacity=".58"/>';
+ let s='<svg viewBox="0 0 1400 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hill" x2="0" y2="100%"><stop stop-color="#518372" stop-opacity=".44"/><stop offset="1" stop-color="#a7c8b0" stop-opacity=".08"/></linearGradient></defs>';
  for(let k=0;k<5;k++){
   let pts=[],height=15;
   for(let x=-5;x<1412;x+=2){
@@ -55,6 +55,7 @@ function showHero(delta=0){
 }
 showHero();
 function media(q){
+ if(refs8[q.id])return `<img loading="lazy" src="研习台/map/imagery/${refs8[q.id]}-view.jpg" alt="${esc(q.name)}三维总图">`;
  const p=q.pic;
  if(['cn','intl','demo'].includes(p))return `<img class="sheet" loading="lazy" src="${p==='cn'?'中国住宅专项库/plans/a2/plan.jpg':p==='intl'?'住宅户型图库1000/plans/13/F1_original.png':'研习台/d433.jpg'}" alt="">`;
  return p?`<img loading="lazy" src="研习台/${p}.webp" alt="">`:icon('files',40)
@@ -94,7 +95,7 @@ function render(){geoClean();
   h=sub(k,'两套千户图库，另有 42 张专项参考图样。可按户型浏览，或直接搜索样本编号。',upload)+grid(ids('cn intl'),'two')+heading('中国住宅分类')+grid(list(k,'户型筛选').filter(q=>q.id.startsWith('ct')).slice(0,4).map((q,i)=>({...q,pic:'cn',index:i})),'houseTypes')+lines(list(k,'户型筛选').slice(4));
  }else if(k==='cases'){
   const tags=['全部','住区规划','山水选址','聚落规划','街巷与住宅','城市空间'];
-  h=sub(k,'打开案例，在卫星影像、地形和建筑叠合的三维场景中读龙、穴、砂、水与明堂。',link('打开三维案例馆','archive'))+tabs(tags)+atlasMarkup();
+  h=sub(k,'20 处实景，依山水读形势。点选建筑可查轮廓、标高、屋顶取法和图档。',link('打开三维案例馆','archive'))+tabs(tags)+atlasMarkup();
   h+=grid(!filter||filter==='全部'?list(k).filter(q=>q.id!=='archive'):list(k,filter))
  }else if(k==='files'){
   const tags=['全部',...new Set(list(k).map(a=>a.tag))];
@@ -161,7 +162,7 @@ function navigate(){
   const [,key,sub]=s.split('/');
   let a=lookup(key==='archive'?'case9':key);
   if(a&&a.kind!=='download'&&a.kind!=='pdf'){
-   const pane=key==='archive'?'model':['terrain','model','map'].includes(sub)?sub:'fusion';
+   const pane=key==='archive'?'model':['terrain','model','map','survey'].includes(sub)?sub:'fusion';
    if(key==='archive')history.replaceState(null,'','#view/case9/model');
    showViewer(a,pane);return
   }

@@ -2,7 +2,7 @@
 
 EOxCloudless [https://cloudless.eox.at](https://cloudless.eox.at) by [EOX IT Services GmbH](https://eox.at) (Contains modified Copernicus Sentinel data 2016 & 2017)
 
-本目录内 16 张 JPEG 使用 [EOxCloudless 2016 版](https://cloudless.eox.at/license-non-commercial) 的 [CC BY 4.0 许可](https://creativecommons.org/licenses/by/4.0/)，项目代码的 MIT 许可不覆盖这些影像。转载或改编时请在图旁保留以上署名和链接、标示许可并说明改动。
+本目录内 20 张编号 JPEG 使用 [EOxCloudless 2016 版](https://cloudless.eox.at/license-non-commercial) 的 [CC BY 4.0 许可](https://creativecommons.org/licenses/by/4.0/)，项目代码的 MIT 许可不覆盖这些影像。转载或改编时请在图旁保留以上署名和链接、标示许可并说明改动。
 
 ## 来源与处理
 
@@ -30,3 +30,9 @@ EOxCloudless [https://cloudless.eox.at](https://cloudless.eox.at) by [EOX IT Ser
 | [14.jpg](14.jpg) | 新达城 | 103.847041,1.2829745,103.870879,1.3068065 | [GetMap](https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=103.847041,1.2829745,103.870879,1.3068065&width=512&height=512&format=image/jpeg) |
 | [15.jpg](15.jpg) | 香港竹篙湾 | 114.0246191,22.2958039,114.0644759,22.3326761 | [GetMap](https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=114.0246191,22.2958039,114.0644759,22.3326761&width=512&height=512&format=image/jpeg) |
 | [16.jpg](16.jpg) | 香港汇丰总行 | 114.1421321,22.2607496,114.1771199,22.2931251 | [GetMap](https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=114.1421321,22.2607496,114.1771199,22.2931251&width=512&height=512&format=image/jpeg) |
+| [17.jpg](17.jpg) | 海怡半岛 | 114.1387797,22.2354639,114.1562411,22.2517191 | [GetMap](https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=114.1387797,22.2354639,114.1562411,22.2517191&width=512&height=512&format=image/jpeg) |
+| [18.jpg](18.jpg) | 彩虹邨 | 114.1988882,22.3287359,114.2134488,22.3422817 | [GetMap](https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=114.1988882,22.3287359,114.2134488,22.3422817&width=512&height=512&format=image/jpeg) |
+| [19.jpg](19.jpg) | 沙田第一城 | 114.1938228,22.3776739,114.213244,22.3957349 | [GetMap](https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=114.1938228,22.3776739,114.213244,22.3957349&width=512&height=512&format=image/jpeg) |
+| [20.jpg](20.jpg) | 太古城 | 114.2088008,22.2778171,114.2262674,22.2940723 | [GetMap](https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=114.2088008,22.2778171,114.2262674,22.2940723&width=512&height=512&format=image/jpeg) |
+
+另有四张住区视图缩略图，采用上述历史合成图和[香港政府地形与建筑](../DTM.md)绘制。© 香港特别行政区政府 地政总署 / DATA.GOV.HK。

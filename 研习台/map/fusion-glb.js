@@ -11,8 +11,8 @@ window.fusionGLB=async function fusionGLB(c,geo,geom,image,notes){
  const raw=atob(image.slice(prefix.length)),jpeg=Uint8Array.from(raw,ch=>ch.charCodeAt(0));
  const cc='https://creativecommons.org/licenses/by/4.0/';
  const docs='https://github.com/hszzhua2/guanzhu-fengshui/blob/site/研习台/map/';
- const dem={credit:'Mapzen Terrain Tiles · SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.',
-  url:'https://registry.opendata.aws/terrain-tiles/',documentation:docs+'DEM.md',tiles:d.tiles,
+ const dem={credit:d.attribution||'Mapzen Terrain Tiles · SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.',
+  url:d.url||'https://registry.opendata.aws/terrain-tiles/',verticalDatum:d.datum,licenseUrl:d.license,archive:d.archive,archiveLicense:d.archiveLicense,documentation:docs+(hkSource(n)?'DTM.md':'DEM.md'),tiles:d.tiles,
   changes:'重采样为经纬度网格，并在局部水平坐标系内构建三角网。'};
  const photo={credit:'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)',
   publisher:'https://eox.at/',license:'CC BY 4.0',licenseUrl:cc,documentation:docs+'imagery/README.md',
@@ -24,10 +24,13 @@ window.fusionGLB=async function fusionGLB(c,geo,geom,image,notes){
   url:'https://doi.org/10.5281/zenodo.8174931',license:'CC BY 4.0',licenseUrl:cc,
   data:docs+'footprints-east.js',documentation:docs+'FOOTPRINTS.md',changes:'转换坐标、选区、筛选并精简顶点，按示意高度建立体量。'};
  const isEast=b=>b.row.id.startsWith('east/');
+ const hk={credit:hkCredits,documentation:docs+'DTM.md',url:hkDataLink,data:docs+'hk-buildings.js',licenseUrl:'https://data.gov.hk/en/terms-and-conditions'};
  const sources={dem,photo,osm};
+ if(hkSource(n))sources.hk=hk;
+ if(geom.structures.some(o=>o.H.remote))sources.globfp={credit:'Yangzi Che et al. 3D-GloBFP 2020, estimated building height',license:'CC BY 4.0',licenseUrl:cc,url:'https://doi.org/10.5281/zenodo.15487006',documentation:docs+'DTM.md'};
  if(geom.structures.some(isEast))sources.eastAsia=eastAsia;
  const attribution=Object.values(sources).map(s=>[s.credit,s.license,s.licenseUrl].filter(Boolean).join(' ')).join(' · ');
- const extras={caseId:c.key,region:n,title:c.q.name,scope:c.scope,sources,
+ const extras={caseId:c.key,region:n,title:c.q.name,scope:c.scope,sources,survey:SURVEY[n],
   crs:'WGS84 (EPSG:4326) horizontal bounds in degrees',bounds:{west,south,east,north},
   origin:{longitude:geo.lng,latitude:geo.lat,elevation:0},axes:{x:'east',y:'source elevation',z:'south'},
   units:'metres',verticalExaggeration:1,widthMetres:geo.width,depthMetres:geo.depth,
@@ -95,16 +98,17 @@ window.fusionGLB=async function fusionGLB(c,geo,geom,image,notes){
    positions.set(attributes.position.array.subarray(b.first*9,b.last*9),first*9);
    colors.set(attributes.color.array.subarray(b.first*9,b.last*9),first*9);
    objects.push({id:b.row.id,name:b.row.name,firstTriangle:first,triangleCount:last-first,
-    groundMetres:b.base,heightMetres:b.H.h,heightBasis:b.H.basis,source:b.H.url});
+    groundMetres:b.base,topMetres:b.top,roof:b.form,roofBasis:b.roofBasis,documented:!!b.H.known,adjustment:b.adjustment,reference:b.record,axisDegrees:b.m.wide/b.m.deep>=1.1?b.m.bearing:null,
+    sourceBase:b.row.base,sourceTop:b.row.top,sourceLevels:b.row.levels,heightMetres:b.H.h,heightBasis:b.H.basis,source:b.H.url});
    first=last
   }
-  node(east?'建筑 · 东亚建筑数据':'建筑 · OpenStreetMap',{
+  node(hkSource(n)?'建筑 · 香港地政总署':east?'建筑 · 东亚建筑数据':'建筑 · OpenStreetMap',{
    attributes:{POSITION:attr(positions,3,true),COLOR_0:attr(colors,3)},material:material(east?'东亚建筑体量':'开放地图建筑体量',[1,1,1])
-  },{source:east?eastAsia:osm,objects})
+  },{source:hkSource(n)?hk:east?eastAsia:osm,objects})
  }
  const lines=geom.outlines.attributes.position.array;
  if(lines.length)node('建筑轮廓',{attributes:{POSITION:attr(lines,3,true)},mode:1,
-  material:material('檐线',[.016,.048,.041])},{sources:sources.eastAsia?['osm','eastAsia']:['osm']});
+  material:material('檐线',[.016,.048,.041])},{sources:hkSource(n)?['hk']:sources.eastAsia?['osm','eastAsia']:['osm']});
 
  // The bottom of each pin is at the DEM sample, including pins over roofs.
  // Raise only the indicator, leaving the node's local origin at the anchor.

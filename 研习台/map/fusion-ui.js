@@ -1,6 +1,6 @@
 'use strict';
 const fusionWords=['龙','穴','砂','水','明堂'];
-const fusionTones=['#28614b','#b34d30','#815a31','#166587','#8c5c15'];
+const fusionTones=['#38695c','#a24e46','#826044','#306981','#977031'];
 function fusionAnnotations(host,notes,geo,activate){
  const dots=fusionWords.map((word,k)=>{
   const row=notes[word],anchor=geo.world(row.at);
@@ -64,9 +64,9 @@ function fusionLayout(c){
  <div id="scale3"></div><div class="sceneStatus"><span id="sceneStatus">载入地形…</span><span id="liveCredit"></span></div>
  </div>
  <aside class="fusionInfo">
- <div class="geoTop"><span>${refs8[key]?'参照区域':'三维实景'}　/　${q.tag}</span><span>竖向 1×</span></div>
+ <div class="geoTop"><span>${refs8[key]?'真实住区':'三维实景'}　/　${q.tag}</span><span>竖向 1×</span></div>
  <h2>${esc(q.name)}</h2><div class="sceneScope">${esc(scope)} · 建筑抽样，含估高</div>
- ${refs8[key]?`<p class="refTask">${esc(FUSION_TEXT.tasks[key])}</p>`:''}
+ <button class="verify3" data-pane="survey">${icon('plans',16)}<span>测绘校核</span>${hkSource(n)?'地政总署 · 5 m 地形':'建筑图档与尺寸'} ${icon('right',14)}</button>
  <div class="termList">${fusionWords.map((name,i)=>`<button data-word="${name}" style="--tone:${fusionTones[i]}">${name}</button>`).join('')}</div>
  <div id="lecture3" aria-live="polite"></div>
  <div class="studyNav"><button id="next3">下一要素 ${icon('right',15)}</button><button data-pane="terrain">查看剖面 ${icon('cases',16)}</button></div>
@@ -74,16 +74,16 @@ function fusionLayout(c){
  <label class="reliable"><input type="checkbox" id="heightFilter">仅显示有高度资料的建筑<span id="count3"></span></label>
  <div class="sceneHint">拖动旋转，滚轮或双指缩放。点选建筑看轮廓数据。带箭头的标签在当前视野外，点击可定位。</div>
  <details class="fusionSources"><summary>数据、精度及案例文献</summary>
- <p>区域采用 WGS84 坐标。地形源像素间距约 ${c.d.resolution} 米。楼顶、树冠和岸线可能影响高程。建筑底标高取轮廓中心附近的网格值，屋顶形式和日照阴影为示意。公开数据的年份、投影和精度有差异，不能当作现场测绘成果。</p>
+ <p>区域采用 WGS84 坐标。地形源格网间距约 ${c.d.resolution} 米。楼顶、树冠和岸线可能影响高程。${hkSource(n)?"有基底记录的建筑按香港主水平基准 mPD 放置，塔楼可能从平台起算。5 米为间距，高程精度约 ±5 米。":"无基底资料时采用轮廓中心网格值。"}屋顶细部和阴影为示意。公开数据的年份、投影和精度有差异，不能当作现场测绘成果。</p>
  <p>图中五项是传统形势用语的教学解读，点位代表观察对象。古籍涉及葬地的论述在这里作空间类比，无法据此推定营建者的动机或吉凶。</p>
- ${c.a.refs.map(([name,url])=>`<a href="${esc(url)}" rel="noopener" target="_blank">${esc(name)} ↗</a>`).join('')}
+ ${surveyLinks(SURVEY[n].refs)}${c.a.refs.map(([name,url])=>`<a href="${esc(url)}" rel="noopener" target="_blank">${esc(name)} ↗</a>`).join('')}
  <a target="_blank" rel="noopener" href="研习台/map/FOOTPRINTS.md">建筑轮廓来源与处理 ↗</a>
  <a target="_blank" rel="noopener" href="研习台/map/imagery/README.md">卫星影像范围及时间 ↗</a>
  <a target="_blank" rel="noopener" href="研习台/map/DEM.md">高程网格说明 ↗</a>
  </details>
  <button class="primary" id="saveFusion" disabled>${icon('download',16)}导出叠合场景 · GLB</button>
  <div class="sceneFine">导出全部轮廓，不受高度筛选影响。内容包括 ${esc(ref.name)} 的历史合成影像、地形、建筑体量与五个标注点。在线影像不随文件导出。历史影像局部可见云雾、拼接和偏移。</div>
- <div class="fusionCredit">建筑 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>${EXTRA_FOOTPRINTS[n]?.length?' · <a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener">Shi et al. · 东亚建筑 CC BY 4.0</a>':''}<br>高程 · ${terrainCredit}<br>EOxCloudless <a href="https://cloudless.eox.at" target="_blank" rel="noopener">https://cloudless.eox.at</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 按范围裁切</div>
+ <div class="fusionCredit">建筑 · ${hkSource(n)?hkCredits+" · ":""}<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>${EXTRA_FOOTPRINTS[n]?.length?' · <a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener">Shi et al. · 东亚建筑 CC BY 4.0</a>':''}<br>高程 · ${surveyCredit(n)}<br>EOxCloudless <a href="https://cloudless.eox.at" target="_blank" rel="noopener">https://cloudless.eox.at</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 按范围裁切</div>
  </aside></div>`
 }
 function mountFusion(c,body){
@@ -100,8 +100,8 @@ function mountFusion(c,body){
  const notes=Object.fromEntries(fusionWords.map(w=>[w,{...FUSION_TEXT.terms[w],...FUSION_TEXT.sites[n][w]}]));
  const renderer=sceneRenderer(T,canvas,geom,geo);
  const measured=structures.filter(o=>o.H.known);
- const estimated=structures.filter(o=>!o.H.known&&o.row.levels).length;
- const heightNote='楼层推算 '+estimated+' 个，按类型估算 '+(structures.length-measured.length-estimated)+' 个。';
+ const estimated=structures.filter(o=>!o.H.known&&(o.row.levels||o.record.levels)).length,remote=structures.filter(o=>o.H.remote).length;
+ const heightNote='楼层推算 '+estimated+' 个，遥感估高 '+remote+' 个，其他示意 '+(structures.length-measured.length-estimated-remote)+' 个。';
  $('count3').textContent=measured.length+' / '+structures.length;
  $('heightFilter').onchange=e=>{
   st.known=e.target.checked;st.buildings=true;$('buildToggle').setAttribute('aria-pressed',true);
@@ -148,19 +148,19 @@ function mountFusion(c,body){
  }
  function record(obj,location){
   selected=obj;
+  surveySelection=obj?{n,id:obj.row.id}:null;
   const el=$('record3'),stats=`<div class="recordTop"><b>建筑叠合</b><span>${structures.length} 个轮廓 · ${structures.filter(o=>o.H.known).length} 个有高度资料</span></div>`;
   if(!obj){
    const at=geo.ll(location.x,location.z);
    el.innerHTML=stats+`<div class="pickedHeight">选点高程约 ${Math.round(location.y)} m　·　${at.map(v=>v.toFixed(5)).join(', ')}</div><button id="first3">查看代表建筑 ${icon('right',14)}</button>`;
    $('first3').onclick=()=>{st.known=false;$('heightFilter').checked=false;record(keyObject)};orbit.queue();return
   }
-  const {row,H,m}=obj,source=row.id.startsWith('east/')?'东亚建筑面':'OpenStreetMap';
-  const rounded=m.wide/m.deep<1.1||['relation/6230230','relation/6230226','way/114393168'].includes(row.id);
-  const url=row.id.startsWith('east/')?'https://doi.org/10.5281/zenodo.8174931':'https://www.openstreetmap.org/'+row.id;
+  const {row,H,m}=obj,[source,url]=footprintLink(row),rounded=surveyRound(obj);
   const ll=geo.ll(m.cx,m.cz);
-  el.innerHTML=stats+`<div class="recordName"><button id="focus3" title="拉近查看建筑">${esc(row.id==='way/1447620575'?'泰陵隆恩殿':row.name||'建筑轮廓 '+(structures.indexOf(obj)+1))} ${icon('external',13)}</button><a href="${url}" target="_blank" rel="noopener">${source} ↗</a></div>
+  el.innerHTML=stats+`<div class="recordName"><button id="focus3" title="拉近查看建筑">${esc(surveyName(obj,n,structures.indexOf(obj)))} ${icon('external',13)}</button><a href="${url}" target="_blank" rel="noopener">${source} ↗</a></div>
   <div class="recordDims">外包矩形 ${m.wide.toFixed(1)} × ${m.deep.toFixed(1)} m　${rounded?'无明确长轴':'长轴 '+m.bearing.toFixed(1)+'°'}<br>
-   ${H.known?'标注':'估算'}高度 ${Number(H.h.toFixed(2))} m　${H.url?`<a href="${H.url}" rel="noopener" target="_blank">${H.basis} ↗</a>`:esc(H.basis)}</div>
+   ${H.known?'资料':'估算'}高度 ${Number(H.h.toFixed(2))} m　${H.url?`<a href="${H.url}" rel="noopener" target="_blank">${esc(H.basis)} ↗</a>`:esc(H.basis)}<br>${esc(obj.form)} · ${esc(obj.roofBasis)}${Number.isFinite(row.top)?`<br>基底 ${row.base} → 顶部 ${row.top} mPD`:''}</div>
+  <button class="dwGo" data-pane="survey">查看此栋平面与校核依据 →</button>
   <details><summary>定位与方向说明</summary>中心 ${ll.map(v=>v.toFixed(6)).join(', ')}。外包矩形按建筑轮廓计算，长轴方位从真北顺时针量取，按 180° 折算。判断门向另需入口资料。<br>${esc(row.id)}<br>${heightNote}</details>`;
   $('focus3').onclick=()=>{body.scrollTop=0;st.buildings=true;$('buildToggle').setAttribute('aria-pressed',true);orbit.go(m.cx,m.cz,Math.max(95,m.wide*2.5,H.h*3.3))};
   orbit.queue()
@@ -210,7 +210,9 @@ function mountFusion(c,body){
   }catch(err){console.error(err);note('导出失败，请重新加载该案例')}
   finally{b.disabled=false}
  };
- const keyObject=(n===1&&structures.find(o=>o.row.id==='way/1447620575'))||structures.find(o=>o.row.name&&/太和殿|集庆楼|林安泰古厝|聚星樓|望月堂|汇丰总行大厦|大雄宝殿|Fitzroy Town Hall|祾恩殿/.test(o.row.name))||structures[0];
- record(keyObject);lecture(active,active!=='穴');
+ const keyObject=surveyFocus(n,structures);
+ const focus=surveySelection?.n===n&&surveySelection.focus&&structures.find(o=>o.row.id===surveySelection.id);
+ record(focus||keyObject);lecture(active,!focus&&active!=='穴');
+ if(focus){$('labelsToggle').click();$('focus3').click()}
  releaseDetail=()=>{dead=true;orbit.dispose();drape.dispose();renderer.dispose();releaseDetail=()=>{}}
 }

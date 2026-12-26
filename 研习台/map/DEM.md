@@ -2,9 +2,15 @@
 
 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) · SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.
 
+## 本版使用范围
+
+下表记录初版的 16 个区域，保留以便复核。实际使用情况见[逐案校核](FUSION.md)。香港 8 地改用[地政总署 5 米地形](DTM.md)，林安泰古厝周边改用台湾 2016 年 20 米地形。
+
+[內政部 · 2016 年版 20 公尺網格數值地形模型](https://data.gov.tw/dataset/35430)（[政府資料開放授權條款第 1 版](https://data.gov.tw/license)） · [Rudy Chung / Taiwan Contour](https://github.com/alpha-rudy/taiwan-contour#copyright-and-distribution)。[台北地形文件与归档许可全文](taipei.js)。以 TWD97 / TM2 121° 平面格网双线性采样至 WGS84 的 161 × 161 网格，保留 TWVD2001 基准并取整至米。
+
 ## 读图方法
 
-- 16 个案例使用相应地区的真实栅格高程。街区参照图对应所标的片区，不能由此确定某幢未公开住宅的地址。假设地块若与地形案例联动，模型仍然只是设计演示。
+- 16 个案例使用相应地区的真实栅格高程。街区参照图对应所标的片区，不能由此确定某幢未公开住宅的地址。
 - 栅格刻画公里尺度的起伏。卫星或航拍底图、地形与建筑模型可能来自不同年代。SRTM 主要采集于 2000 年，城市屋面、林冠、岸线、雷达阴影、填补空洞等会影响读数。个别低值可低于零，不能用来推断水深、当前潮位、地块排水方向或建筑高度。
 - 画面中若使用竖向放大，高差在视觉上会被拉伸。查看高程时以米制数据为准。工程判断须结合现场测量和专业地形图。
 

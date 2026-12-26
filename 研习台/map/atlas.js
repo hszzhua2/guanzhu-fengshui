@@ -12,7 +12,7 @@ function atlasMarkup(detail){
  ${detail?'<button id="toggleCut" aria-pressed="false">显示剖面线</button>':''}
  <div class="mapStatus" hidden></div>
  </div><aside class="geonote">
- <div class="geoTop"><span>${refs8[q.id]?'区位参照':'实景读图'}　 /　${q.tag}</span><span>北 ↑</span></div>
+ <div class="geoTop"><span>${refs8[q.id]?'住宅小区':'实景读图'}　 /　${q.tag}</span><span>北 ↑</span></div>
  ${detail?`<h2>${esc(q.name)}</h2>`:`<select id="case8" aria-label="切换地图案例">${items.map(item=>`<option value="${caseKey(item)}" ${item===q?'selected':''}>${item.name}</option>`).join('')}</select>`}
  <div class="geoTiny">${esc(scope)}</div>
  <div id="steps8"></div>
@@ -20,7 +20,7 @@ function atlasMarkup(detail){
  <div class="geobottom"><button class="primary" data-open="${q.id}">三维实景 ${icon('arrow',16)}</button>${detail?'':`<button data-terrain="${q.id}">三维地形</button>`}<button id="step8">下一点 ${icon('right',15)}</button></div>
  <div class="geolinks"><a target="_blank" rel="noopener" id="loc8">查看坐标 ↗</a> ${a.source.map((s,i)=>`<a target="_blank" rel="noopener" href="${s}">地名参考${a.source.length>1?i+1:''} ↗</a>`).join('')}</div>
  <details class="geoSources"><summary>查阅案例文献 · ${a.refs.length}</summary>${a.refs.map(([t,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</details>
- ${detail?`<div class="geoFoot">编号可点选，圆圈为观察范围，虚线为阅读顺序。影像包括卫星和航拍资料，坐标为 WGS84 近似值。<br>地形 · ${terrainCredit}</div>`:''}
+ ${detail?`<div class="geoFoot">编号可点选，圆圈为观察范围，虚线为阅读顺序。影像包括卫星和航拍资料，坐标为 WGS84 近似值。<br>地形 · ${surveyCredit(ctx.n)}</div>`:''}
  </aside></section>${detail?'':'<div class="geoFoot">编号可点选，圆圈为观察范围，虚线为阅读顺序。卫星与航拍资料受拍摄时间、屋顶偏移和遮挡影响。位置为 WGS84 近似点，仅供研习。</div><h2 class="atlasHeading">按案例浏览</h2>'}`
 }
 function changeCase(n){
@@ -108,7 +108,7 @@ function initAtlas(detail,onPoint){
   layer.addTo(m)
  }
  document.querySelectorAll('[data-basemap]').forEach(b=>b.onclick=()=>basemap(b.dataset.basemap));
- personalNotes(m,geoId);
+ personalNotes(m,refs8[geoId]?'district-'+refs8[geoId]:geoId);
  basemap(layerMode);focus(idx);let width=m.getSize().x;const ro=new ResizeObserver(()=>{if(dead)return;m.invalidateSize();if(Math.abs(m.getSize().x-width)>2){width=m.getSize().x;fit()}});ro.observe($('map8'));
  geoClean=()=>{dead=true;ro.disconnect();clearTimeout(slow);m.remove();atlas=null;geoClean=()=>{}}
 }

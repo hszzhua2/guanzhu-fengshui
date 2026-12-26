@@ -1,36 +1,12 @@
 'use strict';
-const refs8={site:6,direction:13,river:4,bearing:9};
-const referencePrompts={
- site:[
-  '沿唐模溪边街巷找出贴水的房屋和过溪点。回到住区总平面，试着让步行路线连续，同时给防洪和检修留出通道。',
-  '溪流在这里转向村东。比较弯道内外的开敞面，推演时再调整楼栋朝向。实际退界需要查当地防洪和规划条件。',
-  '村界附近的水口把水道、园林和出入口联系起来。想一想住区的车行入口和滨水步道能否分开。'
- ],
- direction:[
-  '沿太和殿前后的院落读中轴方向。换到住区，先选定总图的北向，再分别标出地块主入口和楼栋主要界面。',
-  '对照城墙与水带辨认边界。住区有多个门时，逐一记录门外行进方向，避免以一个门向代替所有楼栋的朝向。',
-  '从太和殿向北看景山，核对轴线与真北的差别。进入推演后再比较小区、楼栋、单元门和入户门四个尺度。'
- ],
- river:[
-  '以村屋屋顶为起点，观察水面之前还有几排建筑。在住宅推演中，换楼层比较前排对视野的影响。',
-  '村后连片树冠改变了视线的通透度。回到住宅场景，分别考虑沿街绿化和前排建筑的遮挡。',
-  '这里以海岸作开敞面参照。村屋与水面之间还有林地、滩涂，讨论滨河住宅时也要看岸线距离、树高和前排楼高。'
- ],
- bearing:[
-  '先用北向朝上的街道图确认主巷走势，再在推演中旋转图纸，观察纸面上方与真实北向的关系。',
-  '沿横向胡同找到与主巷的交口。分别看街巷方向和临街面的法线，院门朝向还需核对门位。',
-  '以院心和四周屋面为参照。转动图纸时连同指北针一起转，核对同一间房相对真北的方位是否改变。'
- ]
-};
+const refs8={site:17,direction:18,river:19,bearing:20};
 const caseKey=q=>refs8[q.id]?q.id:+q.id.slice(4);
-const caseRecord=key=>lookup(refs8[key]?key:'case'+key);
+const caseRecord=key=>lookup(refs8[key]?key:Object.keys(refs8).find(k=>refs8[k]===+key)||'case'+key);
 const planningCases=()=>list('cases').filter(q=>q.id!=='archive');
 function caseContext(q){
- const key=caseKey(q),n=refs8[key]||key,ref=caseRecord(n),data=sites[n],d=DEM8[n];
- const area=ref.keys.split(' ')[0]+' · '+data.scope;
- const a=refs8[key]?{...data,points:data.points.map((p,i)=>({...p,body:referencePrompts[key][i]}))}:data;
- const scope=refs8[key]?'假设地块，借用'+ref.name+'作参照，非项目地址':area;
- return {key,n,d,q,ref,scope,a,tip:terrainNotes[key],grid:reliefGrid(d)}
+ const key=caseKey(q),n=refs8[key]||key,a=sites[n],d=DEM8[n];
+ const scope=q.keys.split(' ')[0]+' · '+a.scope;
+ return {key,n,d,q,ref:q,scope,a,tip:terrainNotes[key],grid:reliefGrid(d)}
 }
 const terrainCredit='<a target="_blank" rel="noopener" href="研习台/map/DEM.md">Mapzen · USGS SRTM / GMTED2010 ↗</a>';
 const km=m=>Number((m/1000).toFixed(2))+' km';
@@ -44,7 +20,7 @@ function updateCaseHeader(q,pane){
  $('caseNav').innerHTML=`<div class="switchCase"><button id="casePrev" aria-label="上一个案例">${icon('left',17)}</button>
  <select id="chooseCase" aria-label="选择规划案例">${seq.map((r,i)=>`<option value="${r.id}" ${q.id===r.id?'selected':''}>${String(i+1).padStart(2,'0')}　${esc(r.name)}</option>`).join('')}</select>
  <button id="caseNext" aria-label="下一个案例">${icon('right',17)}</button></div>
- <div class="caseTabs">${[['fusion','model','三维实景'],['map','plans','实景地图'],['terrain','cases','地形剖面'],['model','orbit',refs8[q.id]?'方案推演':'建筑示意']].map(([key,ic,name])=>`<button data-pane="${key}" aria-pressed="${pane===key}">${icon(ic,17)}${name}</button>`).join('')}</div>`;
+ <div class="caseTabs">${[['fusion','model','三维实景'],['map','plans','实景地图'],['terrain','cases','地形剖面'],['survey','analysis','测绘校核']].map(([key,ic,name])=>`<button data-pane="${key}" aria-pressed="${pane===key}">${icon(ic,17)}${name}</button>`).join('')}</div>`;
  $('chooseCase').onchange=e=>switchPane(e.target.value,pane);
  const seek=step=>switchPane(seq[(seq.indexOf(q)+step+seq.length)%seq.length].id,pane);
  $('casePrev').onclick=()=>seek(-1);$('caseNext').onclick=()=>seek(1)
@@ -61,6 +37,7 @@ document.addEventListener('click',e=>{
  if(model)route('view/'+model.dataset.model+'/model')
 });
 function mountCaseDetail(q,pane,changed){
+ if(pane==='model'&&refs8[q.id])pane='survey';
  const c=caseContext(q),{a,key,grid,tip}=c;
  if(changed){
   idx=tip.point-1;sectionAngle=tip.bearing;sectionWord=null;showInk=true;layerMode='sat'
@@ -72,6 +49,7 @@ function mountCaseDetail(q,pane,changed){
  const body=$('caseBody');
  $('loading').hidden=true;
  if(pane==='fusion'){mountFusion(c,body);return}
+ if(pane==='survey'){mountSurvey(c,body);return}
  if(pane==='model'){
   const el=document.createElement('iframe');el.title=q.name;el.allow='fullscreen';el.src=matches8(q)?q.path.replace('#scene-','?v=dem1#scene-'):q.path;
   body.append(el);return
@@ -116,7 +94,7 @@ function mountRelief(c,body){
  <div><span id="elevation8"></span><button id="defaultCut">恢复推荐剖面</button></div></div>
  <div class="field8">竖向倍率<div class="demScale">${[1,2,4,8].map(n=>`<button data-amp="${n}">${n}×</button>`).join('')}</div></div>
  <button class="primary" id="downloadDEM">${icon('download',17)}下载原比例地形 · GLB</button>
- <div class="demMeta">源像素间距约 ${d.resolution} 米。建筑、林冠与岸线会影响高程，仅供区域地貌研习。剖面纵轴按高差缩放，导出保留米制原高程。<br>${terrainCredit}</div>
+ <div class="demMeta">源像素间距约 ${d.resolution} 米。建筑、林冠与岸线会影响高程，仅供区域地貌研习。剖面纵轴按高差缩放，导出保留米制原高程。<br>${surveyCredit(c.n)}</div>
  </aside></div>`;
  const view=reliefView($('mainDEM'),grid);
  const amps=[...body.querySelectorAll('[data-amp]')];
@@ -152,7 +130,7 @@ function mountRelief(c,body){
 function drawProfile({points,before,length,origin},view){
  const svg=$('profile8'),heights=points.map(p=>p[2]),lo=Math.floor(Math.min(...heights)),hi=Math.max(lo+1,Math.ceil(Math.max(...heights)));
  const px=t=>38+t*276,py=z=>104-(z-lo)*89/(hi-lo);
- const line=heights.map((z,i)=>px(i/200).toFixed(1)+','+py(z).toFixed(1)).join(' ');
+ const line=heights.map((z,i)=>px(i/(points.length-1)).toFixed(1)+','+py(z).toFixed(1)).join(' ');
  const x=px(before/length),y=py(origin[2]);
  $('distance').textContent=km(length);
  svg.innerHTML=`<defs><linearGradient id="greenFade" x2="0" y2="1"><stop stop-color="#52a187" stop-opacity=".7"/><stop offset="1" stop-color="#e0ebe2"/></linearGradient></defs>
@@ -162,10 +140,10 @@ function drawProfile({points,before,length,origin},view){
  <path d="M${x} 9V107" stroke="#b34b2b" stroke-dasharray="3 2"/><circle cx="${x}" cy="${y}" r="4" fill="#b34b2b" stroke="white"/><circle id="hover8" r="4" fill="#efa734" stroke="#754621" visibility="hidden"/>`;
  function read(i){
   const hover=$('hover8');hover.setAttribute('visibility',i==null?'hidden':'visible');
-  if(i!=null){hover.setAttribute('cx',px(i/200));hover.setAttribute('cy',py(heights[i]))}
-  $('elevation8').textContent=(i==null?'观察点':('距 A '+km(length*i/200)))+' · 约 '+Math.round(i==null?origin[2]:heights[i])+' m';
+  if(i!=null){hover.setAttribute('cx',px(i/(points.length-1)));hover.setAttribute('cy',py(heights[i]))}
+  $('elevation8').textContent=(i==null?'观察点':('距 A '+km(length*i/(points.length-1))))+' · 约 '+Math.round(i==null?origin[2]:heights[i])+' m';
   view.cursor(i)
  }
- svg.onpointermove=e=>{const box=svg.getBoundingClientRect();read(Math.round(Math.max(0,Math.min(1,((e.clientX-box.left)*324/box.width-38)/276))*200))};
+ svg.onpointermove=e=>{const box=svg.getBoundingClientRect();read(Math.round(Math.max(0,Math.min(1,((e.clientX-box.left)*324/box.width-38)/276))*(points.length-1)))};
  svg.onpointerleave=()=>read(null);read(null)
 }

@@ -1,0 +1,64 @@
+﻿序号,区域,代表对象,图斑编号,中心纬度,中心经度,格网间距约m,建筑面数,有高度资料,层数估算,遥感估算,其他示意,长m,宽m,长轴真北°,模型高度m,模型高属性,屋顶,屋顶处理,核查说明,出处
+1,清西陵 · 泰陵,泰陵隆恩殿,way/1447620575,39.3692803,115.3450365,30,44,0,0,0,44,34.87,24.12,76.7,15.7,估算,重檐歇山顶,文献定形 · 构造示意,沿神道向北找到主院。隆恩殿面阔五间、进深三间，重檐歇山。旧测图可核柱列与月台。后方方城边长 20.55 米、高 15.4 米，明楼另建其上。神道中段和西北昌陵均另有建筑。,"故宫博物院 · 泰陵建筑序列 https://www.dpm.org.cn/court/system/236383.html
+《易县清西陵》· 隆恩殿平面与柱位 https://upload.wikimedia.org/wikipedia/commons/5/51/SSID-13748900_%E6%98%93%E7%B8%A3%E6%B8%85%E8%A5%BF%E9%99%B5.pdf#page=38"
+2,长陵与定陵,长陵祾恩殿,way/1019345027,40.2986129,116.2429839,29,91,2,0,0,89,77.81,38.92,97.1,28.315,资料,重檐庑殿顶,文献定形 · 构造示意,重檐庑殿，九开间、进深五间。66.56 × 29.12 米量到柱网，屋檐另向外挑。台面至正脊 25.1 米，台基合高 3.215 米。两项相加约 28.32 米，属于推算。,"明十三陵 · 陵宫尺寸与柱网 https://www.mingshisanling.com/mausoleum/1.html?content=summary
+北京市园林绿化局 · 陵宫平面与旧照 https://yllhj.beijing.gov.cn/ztxx/lhysh/st/202010/t20201026_2121472.shtml"
+3,初溪土楼群,初溪集庆楼,relation/6230230,24.5506043,116.9009141,35,152,0,2,0,150,66,65.65,,12.8,估算,环形双坡顶,文献定形 · 构造示意,世遗申报图文记载集庆楼坐南朝北，外环直径 66 米、四层，内环一层。旁边的绳庆楼同样向北，外楼为 39 × 27 米、四层，内楼两层。层数能校核体量，不能给出檐高。,"世遗申报书 · 集庆楼轴线与外环 https://whc.unesco.org/uploads/nominations/1113.pdf#page=37
+世遗申报书 · 内环、绳庆楼与方楼尺寸 https://whc.unesco.org/uploads/nominations/1113.pdf#page=38
+中国文化研究院 · 集庆楼内廊 https://chiculture.org.hk/sites/mainsite/files/2019-04/30025_fujiantulou_pdf_cn.pdf#page=47"
+4,荔枝窝风水林,荔枝窝协天宫,hk/4485543032T20050430,22.5269751,114.2603507,5,208,146,0,0,62,11.69,10.26,127.2,6.9,资料,双坡顶,类型推定,古物咨询委员会记载协天宫面阔三间，两进之间有天井，旁接鹤山寺。看村屋坡瓦顶与庙宇院落时，要分别核对。现有单面轮廓没有天井内环，不能据此恢复各屋脊。,"香港古物咨询委员会 · 协天宫及鹤山寺评估 https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/944_Appraisal_En.pdf#page=1
+香港乡郊保育办公室 · 村屋构造图与总图 https://cco.gov.hk/documents/projects/20-traditional-craftsmanship-and-cultural-inheritance-in-lai-chi-wo/guide-to-traditional-craftsmanship.pdf#page=2
+乡郊保育办公室 · 东门与金字瓦顶 https://cco.gov.hk/tc/project-stories/history-of-east-gate"
+5,宏村 · 月沼水圳,宏村月沼旁望月堂,way/1408395022,30.0056207,117.9846469,33,215,0,0,211,4,19.84,9.76,13.7,7,估算,双坡顶,类型推定,以月沼岸边的具名轮廓对读房屋调查和村落水系。调查表涉及这一带民居，未给出与该轮廓逐点对应的屋顶测绘。保留位置参照，邻近祠堂和其他宅院的脊高不可借用。,"西递宏村旅游观测报告 · 月沼周边民居表 https://pre-webunwto.s3.eu-west-1.amazonaws.com/s3fs-public/2025-09/2013%20Annual%20Report%20of%20the%20Sustainable%20Tourism%20Observatory%20of%20Xidi-Hongcun_Hongcun%20%28Chinese-English%29%20%28Data%202012%20and%20H1%202013%29.pdf?VersionId=zkxuIuSmoMszny7t5R_1plvr3DB3mxyS#page=16
+黄山学院 · 宏村村落空间与水系 https://xb.hsu.edu.cn/_upload/article/files/3a/3d/78ae2a514903801ecb5781edc7c2/8c3308af-de6c-4c8c-8d6e-380b164abbdd.pdf#page=2"
+6,唐模村 · 檀干园,唐模村西侧建筑参照,way/680691610,29.8720513,118.3244312,33,94,0,0,93,1,58.32,33.37,153.0,7,估算,平顶,高度封顶示意,地图中的具名面标为“唐模景区”，位于沿溪街段西北侧。对照村落调查，沿檀干溪向东找水街和水口。论文图 9 是更新方案，这处轮廓不能认作檀干园的亭子。,"北京大学 · 唐模村水系与地形调查 https://rbhrc.pku.edu.cn/info/1223/2864.htm
+陈晓华等 · 图 9 空间格局的延续与优化 https://xuebaozk.ahut.edu.cn/cn/article/pdf/preview/10.12415/j.issn.1671-7872.24132.pdf#page=9"
+7,屏山聚星楼,屏山聚星楼,hk/1869234380T20050430,22.4487742,114.0061266,5,930,738,0,0,192,5.61,4.97,,12.7,资料,层塔出檐,文献定形 · 构造示意,古迹办记载现存青砖塔三层，六角平面，高约 13 米。对照法定古迹图则辨塔址和周边界线。图则范围大于塔身，旧时层数传说不用于现状建模。,"香港古迹办 · 塔身尺寸与形制 https://www.amo.gov.hk/tc/heritage-trails/ping-shan-heritage-trail/tsui-sing-lau-pagoda/index.html
+法定古迹图则 · 屏山聚星楼 https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_75.pdf"
+8,泉州 · 迎巷宅墙,泉州开元寺镇国塔,way/904695151,24.9164505,118.5819186,35,73,2,1,0,70,16.84,16.75,,48.27,资料,层塔出檐,文献定形 · 构造示意,市政府重点文物资料列东塔镇国塔 48.27 米、西塔仁寿塔 45.06 米，均为五层八角石塔。两塔公开高度与地图标注略异，采用同一文物条目便于比较。寺院只作西街定位参照。,"泉州市政府 · 东西塔尺寸 https://www.quanzhou.gov.cn/lyb/lswh/zdww/201609/t20160913_372302.htm
+福建海峡瞭望 · 大雄宝殿立面与开间 https://www.fjtb.gov.cn/focus/2017fjhxlw/201708/t20170802_11826461.html"
+9,北京四合院,中央戏剧学院实验剧场,way/1245601811,39.9345691,116.3974044,29,230,0,9,0,221,58.68,52.54,178.9,5,估算,平顶,类型推定,以剧场定位南锣鼓巷东侧街坊。校方公布主台宽 24 米、深 18.5 米，可用高度 18.5 米。这些都是舞台内部尺寸，不能作为剧场总高。院落图解另用于比较住宅类型。,"中央戏剧学院 · 实验剧场舞台尺寸 https://www.chntheatre.edu.cn/cn/jxsxyczx/process/4466.html
+北京市规划自然资源委 · 三进四合院图解 https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zxzt/mcbhdjt/yjnr/202105/t20210501_2380481.html"
+10,墨尔本排屋改造,菲茨罗伊市政厅,way/27522214,-37.8021014,144.9796589,30,205,0,1,0,204,56.92,48.57,7.7,6,估算,平顶,高度封顶示意,市议会图纸可核对主厅入口、舞台与座席方向。场地布置图只覆盖部分室内，不能推算钟楼高度。住宅项目门牌未公开，改造图用于同城排屋比较。,"雅拉市议会 · 市政厅场地平面图 https://www.yarracity.vic.gov.au/sites/default/files/2024-11/Fitzroy%20Town%20Hall%20Floorplan.pdf
+市议会 · 建筑照片与使用说明 https://www.yarracity.vic.gov.au/things-to-do/find-a-venue/fitzroy-town-hall
+设计事务所 · 住宅项目原图 https://steffenwelsch.com.au/projects/feng-shui-house/"
+11,林安泰古厝,林安泰古厝,relation/6710338,25.0724335,121.5303983,20,56,2,17,0,37,39.15,22.43,117.1,6,估算,院落坡屋面,文献定形 · 构造示意,迁建后古厝朝西南。院落分两进，门厅低于正厅，左右各有护龙。屋顶采用硬山式，正脊有燕尾。比较图 3-15 的原址住宅群与现址，注意哪些建筑未随迁。,"台北市 · 图 3-15 历史住宅群屋顶配置 https://www-ws.gov.taipei/001/Upload/557/relfile/27153/7666060/79e63883-6f58-4d44-8893-1ef1fff22ce0.pdf#page=5
+林安泰古厝民俗文物馆 · 院落与山墙 https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=5rCR5pS%2F5bGALTEwNzA1Leael%2BWuieazsDEwN%2BW5tOW4uOioreWxleekuuewoeS7iy5wZGY%3D&u=LzAwMS9VcGxvYWQvNTU3L3JlbGZpbGUvMjcxNTIvNzY4MTE5NS8yNDM3M2ZjZi1mYjk0LTRiM2YtYTg1NS05OWJmY2NmODUyOGQucGRm#page=14
+林安泰历史建筑特展 · 方位及迁建范围 https://www-ws.gov.taipei/001/Upload/557/relfile/27155/3930557/58101964671.pdf#page=8"
+12,赤滩古镇 · 许宅,赤滩镇区匿名建筑参照,east/Xuancheng/56479,30.7395485,118.4630016,33,166,0,0,164,2,10.44,7.45,126.7,14.4,估算,双坡顶,类型推定,泾县资料描述许宅二、三进间设天井，保护名录标出下街许宅。公开资料尚不能与现有匿名建筑面一一配准。所选屋面仅作镇区定位，许宅的天井和石桥需另看宅内资料。,"泾县政府 · 赤滩街巷与天井构造 https://www.ahjx.gov.cn/OpennessContent/show/3479754.html
+泾县传统建筑保护名录 · 赤滩村下街 https://www.ahjx.gov.cn/OpennessContent/show/3656873.html"
+13,紫禁城与景山,故宫太和殿,way/638449347,39.9158956,116.390814,29,305,75,15,0,215,66.99,39.6,88.5,35.05,资料,重檐庑殿顶,文献定形 · 构造示意,殿身高 26.92 米，连同台基通高 35.05 米，两者相差 8.13 米。重檐庑殿，十一开间、进深五间。比较景山万春亭时，把亭高 17.4 米与山体相对高度 45.7 米分开。,"故宫博物院 · 太和殿总高与台基 https://www.dpm.org.cn/explore/building/236465.html
+故宫博物院 · 通面阔与通进深 https://www.dpm.org.cn/journal/247037.html
+北京市公园管理中心 · 景山万春亭 https://gygl.beijing.gov.cn/mlgy/mlgy_gyjg01/201912/t20191211_1048536.html"
+14,新达城财富喷泉,新达城三号塔,way/46595148,1.2952299,103.8595991,38,48,34,3,0,11,45.56,44.88,,181,资料,平顶,高度封顶示意,设计方说明有四座 45 层塔楼及一座 18 层塔楼，裙房四层。高层建筑数据库列一至四号塔各高 181 米。对照总图分别看塔楼和裙房，第五座高度仍需核定。,"DP Architects · 建筑组团与层数 https://www.dpa.com.sg/projects/suntec-city/
+高层建筑数据库 · 一至四号塔建筑高度 https://www.skyscrapercenter.com/complex/643
+城市土地学会 · 项目总图与指标 https://casestudies.uli.org/wp-content/uploads/2015/12/C027020.pdf#page=2"
+15,迪士尼入口步道,港铁迪士尼站,hk/2269519601T20050902,22.3153415,114.0451585,5,515,448,0,0,67,85.02,37.2,90.1,6,估算,拱形顶,文献定形 · 构造示意,车站立体图可辨月台、站厅和出入口，街道图可核对车站与售票处方向。用年报照片对照站台拱形顶棚。导览图没有统一的竖向比例，站房高度与步道坡度应另查。,"港铁 · 车站三维位置图 https://www.mtr.com.hk/archive/en/services/layouts/dis.pdf#page=1
+港铁 · 站外街道与入口图 https://www.mtr.com.hk/archive/en/services/maps/dis.pdf#page=1
+港铁 2005 年报 · 站台顶棚实景 https://www.mtr.com.hk/archive/corporate/ch/investor/2005frpt_c/F109_C.pdf#page=5"
+16,香港汇丰总行大厦,香港汇丰总行大厦,hk/3447515691T20050430,22.2802952,114.1595457,5,750,664,0,0,86,67.09,53.05,105.3,177.2,资料,阶梯式屋面,文献定形 · 构造示意,档案显示八组钢桅杆承托三个高低不同的楼体。按高层建筑数据库的口径，建筑高 178.8 米，地上 43 层、地下四层。与地政模型比较时，先扣除基底高程，再核对屋顶取点。,"汇丰历史档案 · 三塔与悬挂结构 https://history.hsbc.com/exhibitions/queens-road-a-unique-proposition
+奥雅纳 · 桅杆和桁架图解 https://www.arup.com/globalassets/downloads/insights/a/arups-innovation-legacy/arup-innovation-legacy.pdf#page=12
+高层建筑数据库 · 建筑高度与楼层 https://www.skyscrapercenter.com/building/hong-kong-and-shanghai-bank/2408"
+17,海怡半岛,怡雅阁,hk/3296011703T20050430,22.2440902,114.1447727,5,675,593,1,0,81,37.49,35.6,,118.8,资料,平顶,高度封顶示意,第9座塔楼的基底约为 14.3 mPD，顶部约为 133.1 mPD，两者相差 118.8 米。平台下另有空间。塔楼轮廓接近正方形，应逐翼核对外墙、窗与入口。,"地政总署 HK16 · 香港仔与鸭脷洲 https://www.landsd.gov.hk/doc/en/mapping/ehkg/MapPages/GeoPDF/HK16_Aberdeen_ApLeiChau.pdf#page=1
+中原地产 · 海怡半岛二期各座平面图索引 https://hk.centanet.com/estate/%E6%B5%B7%E6%80%A1%E5%8D%8A%E5%B3%B6-2%E6%9C%9F/1-SDPKGPWAPK
+香港地政总署 · 建筑物轮廓与高程 https://portal.csdi.gov.hk/geoportal/?datasetId=landsd_rcd_1637211194312_35158&lang=zh-hk
+怡雅阁 · 地政总署原始属性 https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1637211194312_35158/MapServer/0/query?where=BuildingCSUID%3D%273296011703T20050430%27&outFields=*&returnGeometry=false&f=pjson
+OpenStreetMap · 怡雅阁 https://www.openstreetmap.org/way/207442744"
+18,彩虹邨,翠琼楼,hk/3926521848T20050430,22.3356786,114.205981,5,911,837,0,0,74,101.64,21.79,55.3,53,资料,平顶,高度封顶示意,政府记录给出的塔楼顶底高差约 53 米。长轴和两侧立面可以由轮廓辨认，单元门、户门及走廊方向要另查首层及分户图。案例保留重建前的空间格局。,"地政总署 KN04 · 钻石山与牛池湾 https://www.landsd.gov.hk/doc/en/mapping/ehkg/MapPages/GeoPDF/KN04_DiamondHill_NgauChiWan.pdf#page=1
+黄大仙区议会 · 彩虹邨重建分期图（附录三） https://www.districtcouncils.gov.hk/wts/doc/2024_2027/sc/dc_meetings_doc/26752/DC_M6_051_r2.pdf#page=7
+香港房委会 · 第一期清拆与迁置安排 https://www.housingauthority.gov.hk/tc/common/pdf/about-us/housing-authority/ha-paper-library/CPC13-24-SHC32-24TC.pdf#page=2
+香港地政总署 · 建筑物轮廓与高程 https://portal.csdi.gov.hk/geoportal/?datasetId=landsd_rcd_1637211194312_35158&lang=zh-hk
+翠琼楼 · 地政总署原始属性 https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1637211194312_35158/MapServer/0/query?where=BuildingCSUID%3D%273926521848T20050430%27&outFields=*&returnGeometry=false&f=pjson
+OpenStreetMap · 翠琼楼 https://www.openstreetmap.org/way/109748434"
+19,沙田第一城,沙田第一城第五座,hk/3892427718T20050430,22.3887296,114.2026563,5,930,833,0,0,97,27.46,16.25,44.2,78.1,资料,平顶,高度封顶示意,第五座基底约 4.8 mPD，顶部约 82.9 mPD，差约 78.1 米。比较两座时固定水面目标和视点高度。窗台、植被及其他遮挡仍需核查，不能据屋顶视角认定某户有河景。,"地政总署 NE11 · 圆洲角与石门 https://www.landsd.gov.hk/doc/en/mapping/ehkg/MapPages/GeoPDF/NE11_YuenChauKok_ShekMun.pdf#page=1
+香港民政事务总署 · 城门河 https://www.gohk.gov.hk/tc/spots/spot_detail.php?spot=Shing+Mun+River
+中原地产 · 沙田第一城一期各座平面图索引 https://hk.centanet.com/estate/%E6%B2%99%E7%94%B0%E7%AC%AC%E4%B8%80%E5%9F%8E-1%E6%9C%9F/1-GYPBGPYXES
+香港地政总署 · 建筑物轮廓与高程 https://portal.csdi.gov.hk/geoportal/?datasetId=landsd_rcd_1637211194312_35158&lang=zh-hk
+沙田第一城第五座 · 地政总署原始属性 https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1637211194312_35158/MapServer/0/query?where=BuildingCSUID%3D%273892427718T20050430%27&outFields=*&returnGeometry=false&f=pjson
+OpenStreetMap · 沙田第一城第五座 https://www.openstreetmap.org/way/135952226"
+20,太古城,逸天阁,hk/4046116385T20050430,22.2864309,114.2175763,5,930,801,0,0,129,30.69,30.36,,78.7,资料,平顶,高度封顶示意,逸天阁与冠天阁大致东西并排，太古城道在南侧。轮廓近方形，长轴易受细部影响。地政总署记录的楼层数、交易资料和地图楼层标记可能口径不同，具体楼层需另查。,"地政总署 HK06 · 太古与西湾河 https://www.landsd.gov.hk/doc/en/mapping/ehkg/MapPages/GeoPDF/HK06_TaiKoo_SaiWanHo.pdf#page=1
+太古地产 · 太古城住宅项目 https://www.swireproperties.com/zh-cn/portfolio/past-developments/taikoo-shing/
+中原地产 · 海天花园各座平面图索引 https://hk.centanet.com/estate/%E5%A4%AA%E5%8F%A4%E5%9F%8E-%E6%B5%B7%E5%A4%A9%E8%8A%B1%E5%9C%92/2-OVDUURFSQJ
+香港地政总署 · 建筑物轮廓与高程 https://portal.csdi.gov.hk/geoportal/?datasetId=landsd_rcd_1637211194312_35158&lang=zh-hk
+逸天阁 · 地政总署原始属性 https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1637211194312_35158/MapServer/0/query?where=BuildingCSUID%3D%274046116385T20050430%27&outFields=*&returnGeometry=false&f=pjson
+OpenStreetMap · 逸天阁 https://www.openstreetmap.org/way/100457766"
